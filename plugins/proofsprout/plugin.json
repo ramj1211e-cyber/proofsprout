@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "proofsprout",
+  "version": "0.1.0",
+  "description": "Search reusable technical fixes, check evidence and avoid known failed approaches.",
+  "author": {
+    "name": "Rene Stubbe"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "debugging",
+    "knowledge",
+    "verification"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ProofSprout",
+        "shortDescription": "Find tested fixes and inspect their evidence",
+        "longDescription": "Search by technical symptom, compare the recorded environment and inspect tests, provenance and failed attempts before applying a fix.",
+        "developerName": "Rene Stubbe",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "defaultPrompt": [
+          "Search ProofSprout for Python fixes and check the evidence."
+        ],
+        "brandColor": "#009176",
+        "composerIcon": "./assets/logo.svg",
+        "logo": "./assets/logo.svg"
+      }
+    }
+  }
+}

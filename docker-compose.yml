@@ -1,0 +1,67 @@
+name: proofsprout
+x-common: &common
+  restart: unless-stopped
+  pids_limit: 150
+  logging:
+    driver: json-file
+    options: {max-size: "8m", max-file: "3"}
+services:
+  db:
+    <<: *common
+    image: pgvector/pgvector:pg17
+    cpus: 1
+    mem_limit: 768m
+    environment:
+      POSTGRES_DB: proofsprout
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?generate .env}
+      APP_PASSWORD: ${APP_PASSWORD:?generate .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infrastructure/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -U postgres -d proofsprout"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  api:
+    <<: *common
+    build: .
+    image: proofsprout-local:${BUILD_TAG:-dev}
+    cpus: 1.5
+    mem_limit: 768m
+    read_only: true
+    tmpfs: ["/tmp:size=32m"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["127.0.0.1:${PORT:-8000}:8000"]
+    volumes: ["status:/backup-status:ro"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://sprout:${APP_PASSWORD}@db/proofsprout
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?generate .env}
+      RATE_LIMIT: ${RATE_LIMIT:-180}
+      PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:8000}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=4)"]
+      interval: 20s
+      timeout: 6s
+      retries: 5
+      start_period: 15s
+  backup:
+    <<: *common
+    image: pgvector/pgvector:pg17
+    depends_on:
+      api: {condition: service_healthy}
+    cpus: 0.3
+    mem_limit: 256m
+    environment:
+      PGPASSWORD: ${APP_PASSWORD}
+    volumes:
+      - ./backups:/backup
+      - status:/status
+      - ./infrastructure/backup.sh:/backup.sh:ro
+    entrypoint: ["/bin/sh","/backup.sh"]
+volumes:
+  pgdata:
+  status:

@@ -1,0 +1,20 @@
+{
+  "name": "proofsprout-local",
+  "interface": {
+    "displayName": "ProofSprout local"
+  },
+  "plugins": [
+    {
+      "name": "proofsprout",
+      "source": {
+        "source": "local",
+        "path": "./plugins/proofsprout"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

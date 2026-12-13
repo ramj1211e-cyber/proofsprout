@@ -1,0 +1,9 @@
+*
+!brain
+!knowledge/seed.json
+!database
+!alembic.ini
+!site
+!uv.lock
+!pyproject.toml
+**/__pycache__
