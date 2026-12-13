@@ -1,0 +1,228 @@
+/* Keep long technical excerpts constrained, even in narrow mobile views. */
+.brain {
+  max-width: 1080px;
+  margin: auto;
+}
+.brain .lead {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+#diagnose {
+  margin-bottom: 28px;
+}
+#diagnose .search {
+  border-color: var(--art);
+  box-shadow: 0 6px 26px #0091760e;
+}
+#diagnose .environment {
+  margin: 8px 0;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+}
+#diagnose .environment summary {
+  width: fit-content;
+}
+.examples {
+  margin: 14px 0;
+  gap: 8px;
+  font-size: 14px;
+}
+.example {
+  color: var(--accent);
+  border-radius: 24px;
+  padding: 5px 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+#brain-privacy,
+.brain .muted:not(.lead) {
+  font-size: 14px;
+}
+.brain-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.brain-results .panel {
+  margin-top: 0;
+}
+.brain-results .diagnosis h3 {
+  margin: 16px 0 6px;
+  font-size: 24px;
+}
+.brain-results .diagnosis .panel {
+  padding: 0;
+}
+.brain-results details .diagnosis {
+  border: none;
+  padding: 0;
+}
+.brain-results pre {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  margin-top: 6px;
+}
+.copy-panel {
+  background: var(--wash);
+  border-color: transparent;
+}
+.copy-panel textarea {
+  font: 14px/1.58 var(--mono);
+  margin-bottom: 16px;
+}
+.copy-panel button {
+  width: 100%;
+}
+.copy-panel div[role="status"] {
+  font-weight: 600;
+  margin: 12px 0;
+}
+.copy-panel .row {
+  margin-bottom: 12px;
+}
+.copy-panel .kicker {
+  margin: 0;
+}
+.decision {
+  margin-bottom: 18px;
+  border-left: 3px solid var(--warn);
+  padding: 4px 0 4px 18px;
+}
+.decision.matched {
+  border-left-color: var(--art);
+}
+.decision h2 {
+  scroll-margin: 20px;
+  margin-top: 0;
+  outline: none;
+}
+.decision p:last-child {
+  margin: 0;
+}
+.brain ul {
+  padding-left: 22px;
+}
+.avoid {
+  border-block: 1px solid var(--line);
+  padding-top: 18px;
+  margin-bottom: 18px;
+  color: var(--warn);
+}
+.avoid ul {
+  margin-top: 5px;
+}
+#evolution {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding: 30px 0;
+}
+#evolution h2 {
+  margin: 0;
+}
+#evolution .row {
+  margin-bottom: 20px;
+}
+.learning {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-radius: 12px;
+  gap: 1px;
+  overflow: hidden;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.learning > div {
+  background: var(--card);
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 18px 22px;
+}
+.learning dt {
+  font-size: 14px;
+  color: var(--dim);
+}
+.learning dd {
+  margin: 0;
+  font: 600 32px/1.3 var(--mono);
+  letter-spacing: -0.05em;
+}
+.signal {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.signal a {
+  font-weight: 600;
+}
+.signal p {
+  margin: 0;
+}
+.signal:last-of-type {
+  margin-bottom: 20px;
+}
+.brain button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+@media (min-width: 941px) and (max-width: 1120px) {
+  nav {
+    gap: 15px;
+  }
+  nav a {
+    font-size: 14px;
+  }
+  .bar .row {
+    gap: 6px;
+  }
+}
+@media (max-width: 850px) {
+  .brain-results {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .learning {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .learning > div:last-child {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 680px) {
+  #diagnose .search {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+  }
+  #diagnose .search button {
+    width: 100%;
+  }
+  .examples > span {
+    width: 100%;
+  }
+  .learning {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .learning > div {
+    padding: 12px;
+  }
+  .learning > div:last-child {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .signal {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .copy-panel textarea {
+    max-height: 210px;
+  }
+  #evolution .row {
+    gap: 12px;
+  }
+}

@@ -44,7 +44,7 @@ def test_no_plan(text):
 
 def test_process():
     data = json.dumps(
-        dict(hook_event_name="UserPromptSubmit", prompt="Erstelle eine Webseite")
+        {"hook_event_name": "UserPromptSubmit", "prompt": "Erstelle eine Webseite"}
     )
     for enabled in ("0", "1"):
         out = subprocess.check_output(

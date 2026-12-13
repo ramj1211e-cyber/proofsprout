@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from fastapi import Depends, Header, HTTPException
 from sqlalchemy import func, text
 
-from .db import Account, Edge, Entry, Report, Session, digest
+from .db import Account, Edge, Entry, Observation, Report, Session, digest
 from .protocol import Record
 from .search import embed, rank
 
@@ -103,8 +103,17 @@ def record(db, e):
             related.append(
                 dict(id=dest.id, title=dest.data["title"], relation=edge.relation)
             )
+    content = dict(e.data)
+    avoid = []
+    for r in reports:
+        if r.kind == "failure":
+            note = db.get(Observation, r.id)
+            labels = " / ".join(note.environment.values()) if note else ""
+            approach = note.attempt if note and note.attempt else r.detail
+            avoid.append((f"[{labels or 'Context unspecified'}] " + approach)[:1000])
+    content["failures"] = list(dict.fromkeys(avoid + e.data["failures"]))[:20]
     return Record(
-        **e.data,
+        **content,
         **summary(e, reports),
         created_at=e.created,
         updated_at=e.updated,

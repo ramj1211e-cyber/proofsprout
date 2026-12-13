@@ -1,0 +1,1233 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "seed": 37241,
+  "label_ids": [
+    32,
+    33,
+    34
+  ],
+  "cases_sha256": "e40aeee657f68f9d16c4bf8ed07a1cf7fbab4c3206dad043f97ce03fdb7580ee",
+  "seed_sha256": "9abbd733bdf0a304d19199ffde984e29326fa8ab382250f3fbeec0f0189e2917",
+  "utc": "2026-12-13T18:01:49.580787+00:00",
+  "python": "3.12.12",
+  "system": "Windows",
+  "torch": "2.15.0+cpu",
+  "transformers": "4.57.6",
+  "dtype": "torch.float32",
+  "threads": 4,
+  "raw": [
+    {
+      "target": "fastapi-order",
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "gold": "A",
+      "arms": [
+        "baseline",
+        "assisted"
+      ],
+      "baseline": {
+        "answer": "B",
+        "logits": [
+          25.098318099975586,
+          25.428754806518555,
+          25.211820602416992
+        ],
+        "input_tokens": 134,
+        "ms": 2584.340699992026,
+        "correct": false
+      },
+      "reference": {
+        "ms": 30.705799988936633,
+        "ids": [
+          "fastapi-order"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference fastapi-order r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: Python FastAPI 0.168.0\nCause: An earlier /items/{item_id} route matches summary before integer validation runs.\nFix: Register the literal path before the dynamic path, including router inclusion order.\nExample: app.get(\"/items/summary\")(summary)\napp.get(\"/items/{item_id}\")(detail)\nAvoid: An int annotation alone validates after route selection.\nTest: Use TestClient with both registration orders and a detail handler typed item_id: int. Request summary and 8.\nExpected: Static-first gives 200 for summary. Dynamic-first gives 422. Both return 8 for the numeric path.\nCaution: Check for other overlapping routes when changing registration order.\nApache-2.0 | ProofSprout original seed \u2022 tests/test_seed.py::test_fastapi_order"
+      },
+      "assisted": {
+        "answer": "C",
+        "logits": [
+          26.72643280029297,
+          25.602752685546875,
+          26.821033477783203
+        ],
+        "input_tokens": 333,
+        "ms": 6907.537699997192,
+        "correct": false
+      }
+    },
+    {
+      "target": "react-zero",
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "gold": "A",
+      "arms": [
+        "baseline",
+        "assisted"
+      ],
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          27.479076385498047,
+          25.485315322875977,
+          25.29417610168457
+        ],
+        "input_tokens": 104,
+        "ms": 1649.1845999989891,
+        "correct": true
+      },
+      "reference": {
+        "ms": 33.4698000078788,
+        "ids": [
+          "react-zero"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference react-zero r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: JavaScript React 19.3.1\nCause: JavaScript returns the left operand when falsy. React renders numbers as text.\nFix: Convert the count comparison to a boolean before the logical AND.\nExample: {count > 0 && <b>New</b>}\nAvoid: Wrapping count in parentheses still returns a number.\nTest: Render a paragraph containing count && <b/> and then count > 0 && <b/> with count 0. Repeat with count 1.\nExpected: The fixed paragraph is empty at zero and contains a bold element at one.\nCaution: The comparison also hides negative counts.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.cjs"
+      },
+      "assisted": {
+        "answer": "C",
+        "logits": [
+          26.574567794799805,
+          25.082290649414062,
+          27.161623001098633
+        ],
+        "input_tokens": 277,
+        "ms": 5254.176600006758,
+        "correct": false
+      }
+    },
+    {
+      "target": "python-matrix",
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "gold": "B",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 39.48099999979604,
+        "ids": [
+          "python-matrix",
+          "postgres-null",
+          "fastapi-order"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference python-matrix r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: Python 3.12.12\nCause: Repeating an outer list repeats references to one mutable row.\nFix: Allocate each row inside a comprehension.\nExample: grid = [[0] * 2 for _ in range(3)]\nAvoid: Copying only the outer list leaves the same row objects shared.\nTest: Compare [[0]*2]*3 with the comprehension. Set grid[0][1] = 4.\nExpected: Only the comprehension leaves grid[2][1] equal to 0.\nCaution: Use immutable cell defaults or allocate a fresh object per cell too.\nApache-2.0 | ProofSprout original seed \u2022 tests/test_seed.py::test_matrix"
+      },
+      "assisted": {
+        "answer": "A",
+        "logits": [
+          28.279735565185547,
+          26.271928787231445,
+          28.083209991455078
+        ],
+        "input_tokens": 270,
+        "ms": 15473.774900005083,
+        "correct": false
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          28.691612243652344,
+          27.40188217163086,
+          26.861501693725586
+        ],
+        "input_tokens": 97,
+        "ms": 3020.758400001796,
+        "correct": false
+      }
+    },
+    {
+      "target": "node-file-url",
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "gold": "B",
+      "arms": [
+        "baseline",
+        "assisted"
+      ],
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          25.812808990478516,
+          25.37223243713379,
+          23.874217987060547
+        ],
+        "input_tokens": 104,
+        "ms": 3413.8799000065774,
+        "correct": false
+      },
+      "reference": {
+        "ms": 42.03859998960979,
+        "ids": [
+          "node-file-url"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference node-file-url r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: JavaScript Node.js 26.2.0\nCause: URL paths encode reserved characters and can differ from native paths.\nFix: For a trusted file URL use the Node URL conversion functions in both directions.\nExample: import { fileURLToPath, pathToFileURL } from 'node:url'\nconst file = fileURLToPath(pathToFileURL(absolutePath))\nAvoid: Replacing %20 misses %23 and platform-specific path rules.\nTest: Round-trip the absolute path of day #3.txt and compare with the raw pathname.\nExpected: The pathname ends with day%20%233.txt. The converted path matches the input.\nCaution: Conversion does not authorize file access. Check the resulting path before use.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.cjs"
+      },
+      "assisted": {
+        "answer": "A",
+        "logits": [
+          27.076562881469727,
+          26.139928817749023,
+          26.46253204345703
+        ],
+        "input_tokens": 303,
+        "ms": 9325.884599995334,
+        "correct": false
+      }
+    },
+    {
+      "target": "node-file-url",
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "gold": "A",
+      "arms": [
+        "baseline",
+        "assisted"
+      ],
+      "baseline": {
+        "answer": "B",
+        "logits": [
+          26.072101593017578,
+          26.694324493408203,
+          23.84485626220703
+        ],
+        "input_tokens": 104,
+        "ms": 4354.143999997177,
+        "correct": false
+      },
+      "reference": {
+        "ms": 39.52810000919271,
+        "ids": [
+          "node-file-url"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference node-file-url r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: JavaScript Node.js 26.2.0\nCause: URL paths encode reserved characters and can differ from native paths.\nFix: For a trusted file URL use the Node URL conversion functions in both directions.\nExample: import { fileURLToPath, pathToFileURL } from 'node:url'\nconst file = fileURLToPath(pathToFileURL(absolutePath))\nAvoid: Replacing %20 misses %23 and platform-specific path rules.\nTest: Round-trip the absolute path of day #3.txt and compare with the raw pathname.\nExpected: The pathname ends with day%20%233.txt. The converted path matches the input.\nCaution: Conversion does not authorize file access. Check the resulting path before use.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.cjs"
+      },
+      "assisted": {
+        "answer": "A",
+        "logits": [
+          27.014244079589844,
+          26.186763763427734,
+          26.243690490722656
+        ],
+        "input_tokens": 303,
+        "ms": 3769.3721000105143,
+        "correct": true
+      }
+    },
+    {
+      "target": "node-file-url",
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "gold": "C",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 36.511899990728125,
+        "ids": [
+          "node-file-url"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference node-file-url r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: JavaScript Node.js 26.2.0\nCause: URL paths encode reserved characters and can differ from native paths.\nFix: For a trusted file URL use the Node URL conversion functions in both directions.\nExample: import { fileURLToPath, pathToFileURL } from 'node:url'\nconst file = fileURLToPath(pathToFileURL(absolutePath))\nAvoid: Replacing %20 misses %23 and platform-specific path rules.\nTest: Round-trip the absolute path of day #3.txt and compare with the raw pathname.\nExpected: The pathname ends with day%20%233.txt. The converted path matches the input.\nCaution: Conversion does not authorize file access. Check the resulting path before use.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.cjs"
+      },
+      "assisted": {
+        "answer": "A",
+        "logits": [
+          27.093889236450195,
+          26.277816772460938,
+          26.55154037475586
+        ],
+        "input_tokens": 303,
+        "ms": 5165.5540999927325,
+        "correct": false
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          26.187131881713867,
+          26.0784912109375,
+          24.447689056396484
+        ],
+        "input_tokens": 104,
+        "ms": 1499.4976000016322,
+        "correct": false
+      }
+    },
+    {
+      "target": "javascript-sort",
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "gold": "C",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 55.84090000775177,
+        "ids": [
+          "javascript-sort",
+          "react-zero",
+          "node-file-url"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference javascript-sort r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: JavaScript 26.2.0\nCause: Default comparison converts elements to strings. Sorting also updates the array in place.\nFix: Clone the finite numeric array and supply a numeric comparator.\nExample: const sorted = [...values].sort((a, b) => a - b)\nAvoid: Cloning alone preserves the input but still sorts by string value.\nTest: Set values to [8,12,3]. Compare default sorting of a copy with the numeric comparator.\nExpected: The copy sorts to [3,8,12] and values stays [8,12,3].\nCaution: The shallow copy costs additional memory. Validate NaN separately.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.cjs"
+      },
+      "assisted": {
+        "answer": "A",
+        "logits": [
+          28.516887664794922,
+          26.0477294921875,
+          27.476102828979492
+        ],
+        "input_tokens": 279,
+        "ms": 5634.262799998396,
+        "correct": false
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          28.686447143554688,
+          28.02090835571289,
+          26.6262264251709
+        ],
+        "input_tokens": 96,
+        "ms": 4573.625599994557,
+        "correct": false
+      }
+    },
+    {
+      "target": "python-matrix",
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "gold": "A",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 87.27519999956712,
+        "ids": [
+          "python-matrix",
+          "postgres-null",
+          "fastapi-order"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference python-matrix r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: Python 3.12.12\nCause: Repeating an outer list repeats references to one mutable row.\nFix: Allocate each row inside a comprehension.\nExample: grid = [[0] * 2 for _ in range(3)]\nAvoid: Copying only the outer list leaves the same row objects shared.\nTest: Compare [[0]*2]*3 with the comprehension. Set grid[0][1] = 4.\nExpected: Only the comprehension leaves grid[2][1] equal to 0.\nCaution: Use immutable cell defaults or allocate a fresh object per cell too.\nApache-2.0 | ProofSprout original seed \u2022 tests/test_seed.py::test_matrix"
+      },
+      "assisted": {
+        "answer": "C",
+        "logits": [
+          28.11322021484375,
+          26.405481338500977,
+          28.306148529052734
+        ],
+        "input_tokens": 270,
+        "ms": 11161.050599999726,
+        "correct": false
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          28.71337127685547,
+          27.116195678710938,
+          27.27667236328125
+        ],
+        "input_tokens": 97,
+        "ms": 3892.8612000017893,
+        "correct": true
+      }
+    },
+    {
+      "target": "git-index",
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "gold": "A",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 42.31600000639446,
+        "ids": [
+          "git-index",
+          "node-file-url",
+          "docker-context"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference git-index r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: Git Git 2.54.0\nCause: Ignore rules affect untracked paths. Existing index entries remain tracked.\nFix: Review changes and back up the file. Add the rule and remove only the intended path from the index. Review the staged deletion before committing.\nExample: git rm --cached -- demo.out\nAvoid: Editing the ignore rule alone does not remove existing entries.\nTest: In a disposable repository stage demo.out, add *.out to .gitignore, then run the command.\nExpected: git ls-files -- demo.out is empty, git check-ignore matches and local content remains.\nCaution: A committed deletion can remove other users\u2019 copies on update. This does not erase history.\nApache-2.0 | ProofSprout original seed \u2022 tests/test_seed.py::test_git_index"
+      },
+      "assisted": {
+        "answer": "C",
+        "logits": [
+          27.121070861816406,
+          25.34902572631836,
+          27.149791717529297
+        ],
+        "input_tokens": 295,
+        "ms": 4520.2078000002075,
+        "correct": false
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          27.05299949645996,
+          25.83203125,
+          26.186725616455078
+        ],
+        "input_tokens": 102,
+        "ms": 2660.761499995715,
+        "correct": true
+      }
+    },
+    {
+      "target": "postgres-null",
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "gold": "A",
+      "arms": [
+        "baseline",
+        "assisted"
+      ],
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          26.47643280029297,
+          26.08860969543457,
+          25.85778045654297
+        ],
+        "input_tokens": 95,
+        "ms": 3833.38250000088,
+        "correct": true
+      },
+      "reference": {
+        "ms": 33.69119999115355,
+        "ids": [
+          "postgres-null"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference postgres-null r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: SQL PostgreSQL 19.0\nCause: Ordinary equality evaluates to unknown with a null operand. WHERE retains only true.\nFix: Use IS NOT DISTINCT FROM if two nulls should count as equal.\nExample: SELECT NULL::int IS NOT DISTINCT FROM NULL::int;\nAvoid: COALESCE to zero incorrectly equates missing data with real zeros.\nTest: Compare two null integers with = and IS NOT DISTINCT FROM. Compare 2 with NULL as a control.\nExpected: Ordinary equality returns null. Null-safe equality returns true for the pair and false for the control.\nCaution: Only use this rule when missing values belong together. Joins can multiply matches.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.cjs"
+      },
+      "assisted": {
+        "answer": "C",
+        "logits": [
+          26.65671730041504,
+          25.570545196533203,
+          26.781627655029297
+        ],
+        "input_tokens": 276,
+        "ms": 4802.789599998505,
+        "correct": false
+      }
+    },
+    {
+      "target": "typescript-index",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "gold": "B",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 37.14729999774136,
+        "ids": [
+          "typescript-index"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference typescript-index r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: TypeScript TypeScript 7.0.2\nCause: The index signature describes stored values but does not guarantee every key exists.\nFix: Save the lookup in a local variable and test for undefined explicitly.\nExample: const value = prices[key]\nreturn value === undefined ? \"missing\" : value.toFixed(2)\nAvoid: A truthiness check treats a zero price as missing.\nTest: Compile knowledge/check.ts with strict and noUncheckedIndexedAccess. Run with Node.js 26.\nExpected: The expected diagnostic on the unsafe call is consumed. The fixed branch distinguishes zero from a missing key.\nCaution: Decide whether missing values should raise a domain error instead.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.ts"
+      },
+      "assisted": {
+        "answer": "C",
+        "logits": [
+          27.288124084472656,
+          25.373538970947266,
+          27.439542770385742
+        ],
+        "input_tokens": 282,
+        "ms": 5884.09330000286,
+        "correct": false
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          26.66267204284668,
+          26.45484161376953,
+          25.66061019897461
+        ],
+        "input_tokens": 101,
+        "ms": 2416.622200005804,
+        "correct": false
+      }
+    },
+    {
+      "target": "python-matrix",
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "gold": "C",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 40.74880000553094,
+        "ids": [
+          "python-matrix",
+          "postgres-null",
+          "fastapi-order"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference python-matrix r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: Python 3.12.12\nCause: Repeating an outer list repeats references to one mutable row.\nFix: Allocate each row inside a comprehension.\nExample: grid = [[0] * 2 for _ in range(3)]\nAvoid: Copying only the outer list leaves the same row objects shared.\nTest: Compare [[0]*2]*3 with the comprehension. Set grid[0][1] = 4.\nExpected: Only the comprehension leaves grid[2][1] equal to 0.\nCaution: Use immutable cell defaults or allocate a fresh object per cell too.\nApache-2.0 | ProofSprout original seed \u2022 tests/test_seed.py::test_matrix"
+      },
+      "assisted": {
+        "answer": "C",
+        "logits": [
+          27.843833923339844,
+          26.287307739257812,
+          28.317214965820312
+        ],
+        "input_tokens": 270,
+        "ms": 4798.585900003673,
+        "correct": true
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          28.553606033325195,
+          26.67359161376953,
+          27.95680809020996
+        ],
+        "input_tokens": 97,
+        "ms": 5370.170800000778,
+        "correct": false
+      }
+    },
+    {
+      "target": "javascript-sort",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "gold": "B",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 35.894300002837554,
+        "ids": [
+          "javascript-sort",
+          "react-zero",
+          "node-file-url"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference javascript-sort r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: JavaScript 26.2.0\nCause: Default comparison converts elements to strings. Sorting also updates the array in place.\nFix: Clone the finite numeric array and supply a numeric comparator.\nExample: const sorted = [...values].sort((a, b) => a - b)\nAvoid: Cloning alone preserves the input but still sorts by string value.\nTest: Set values to [8,12,3]. Compare default sorting of a copy with the numeric comparator.\nExpected: The copy sorts to [3,8,12] and values stays [8,12,3].\nCaution: The shallow copy costs additional memory. Validate NaN separately.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.cjs"
+      },
+      "assisted": {
+        "answer": "A",
+        "logits": [
+          28.31606101989746,
+          26.106653213500977,
+          27.46844482421875
+        ],
+        "input_tokens": 279,
+        "ms": 8834.831899992423,
+        "correct": false
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          28.721216201782227,
+          27.37803077697754,
+          26.156963348388672
+        ],
+        "input_tokens": 96,
+        "ms": 5204.813100004685,
+        "correct": false
+      }
+    },
+    {
+      "target": "fastapi-order",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "gold": "B",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 34.671900008106604,
+        "ids": [
+          "fastapi-order"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference fastapi-order r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: Python FastAPI 0.168.0\nCause: An earlier /items/{item_id} route matches summary before integer validation runs.\nFix: Register the literal path before the dynamic path, including router inclusion order.\nExample: app.get(\"/items/summary\")(summary)\napp.get(\"/items/{item_id}\")(detail)\nAvoid: An int annotation alone validates after route selection.\nTest: Use TestClient with both registration orders and a detail handler typed item_id: int. Request summary and 8.\nExpected: Static-first gives 200 for summary. Dynamic-first gives 422. Both return 8 for the numeric path.\nCaution: Check for other overlapping routes when changing registration order.\nApache-2.0 | ProofSprout original seed \u2022 tests/test_seed.py::test_fastapi_order"
+      },
+      "assisted": {
+        "answer": "C",
+        "logits": [
+          26.519514083862305,
+          25.7786922454834,
+          26.71038055419922
+        ],
+        "input_tokens": 333,
+        "ms": 5096.356700014439,
+        "correct": false
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          25.215497970581055,
+          25.134042739868164,
+          25.152278900146484
+        ],
+        "input_tokens": 134,
+        "ms": 2276.5508000011323,
+        "correct": false
+      }
+    },
+    {
+      "target": "linux-crlf",
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "gold": "B",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 49.49710000073537,
+        "ids": [
+          "linux-crlf"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference linux-crlf r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: Shell Linux Linux\nCause: A carriage return at the end of the shebang becomes part of the requested interpreter path.\nFix: Inspect line endings and convert the script to LF. Enforce LF for shell files in version control.\nExample: sed -i 's/\\r$//' probe\nAvoid: Changing execute permissions cannot correct the interpreter name.\nTest: Run sh knowledge/check.sh on Linux with GNU sed and an executable temporary filesystem.\nExpected: Direct execution of the CRLF fixture fails. After normalization it prints ok.\nCaution: GNU sed edits in place. Review a copy before changing tracked sources.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.sh"
+      },
+      "assisted": {
+        "answer": "A",
+        "logits": [
+          27.541427612304688,
+          26.93850326538086,
+          27.483112335205078
+        ],
+        "input_tokens": 297,
+        "ms": 5532.910499998252,
+        "correct": false
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          26.716991424560547,
+          26.51622772216797,
+          26.295730590820312
+        ],
+        "input_tokens": 126,
+        "ms": 3792.9273000045214,
+        "correct": false
+      }
+    },
+    {
+      "target": "fastapi-order",
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "gold": "C",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 33.67390000494197,
+        "ids": [
+          "fastapi-order"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference fastapi-order r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: Python FastAPI 0.168.0\nCause: An earlier /items/{item_id} route matches summary before integer validation runs.\nFix: Register the literal path before the dynamic path, including router inclusion order.\nExample: app.get(\"/items/summary\")(summary)\napp.get(\"/items/{item_id}\")(detail)\nAvoid: An int annotation alone validates after route selection.\nTest: Use TestClient with both registration orders and a detail handler typed item_id: int. Request summary and 8.\nExpected: Static-first gives 200 for summary. Dynamic-first gives 422. Both return 8 for the numeric path.\nCaution: Check for other overlapping routes when changing registration order.\nApache-2.0 | ProofSprout original seed \u2022 tests/test_seed.py::test_fastapi_order"
+      },
+      "assisted": {
+        "answer": "C",
+        "logits": [
+          26.36307144165039,
+          25.645526885986328,
+          26.440237045288086
+        ],
+        "input_tokens": 333,
+        "ms": 5608.939500001725,
+        "correct": true
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          25.54714012145996,
+          25.335254669189453,
+          25.423086166381836
+        ],
+        "input_tokens": 134,
+        "ms": 2593.2131000008667,
+        "correct": false
+      }
+    },
+    {
+      "target": "git-index",
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "gold": "B",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 35.83059999800753,
+        "ids": [
+          "git-index",
+          "node-file-url",
+          "docker-context"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference git-index r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: Git Git 2.54.0\nCause: Ignore rules affect untracked paths. Existing index entries remain tracked.\nFix: Review changes and back up the file. Add the rule and remove only the intended path from the index. Review the staged deletion before committing.\nExample: git rm --cached -- demo.out\nAvoid: Editing the ignore rule alone does not remove existing entries.\nTest: In a disposable repository stage demo.out, add *.out to .gitignore, then run the command.\nExpected: git ls-files -- demo.out is empty, git check-ignore matches and local content remains.\nCaution: A committed deletion can remove other users\u2019 copies on update. This does not erase history.\nApache-2.0 | ProofSprout original seed \u2022 tests/test_seed.py::test_git_index"
+      },
+      "assisted": {
+        "answer": "C",
+        "logits": [
+          27.042163848876953,
+          25.15438461303711,
+          27.17105484008789
+        ],
+        "input_tokens": 295,
+        "ms": 3616.655300007551,
+        "correct": false
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          27.128936767578125,
+          26.731143951416016,
+          25.82654571533203
+        ],
+        "input_tokens": 102,
+        "ms": 1282.6536000065971,
+        "correct": false
+      }
+    },
+    {
+      "target": "postgres-null",
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "gold": "C",
+      "arms": [
+        "baseline",
+        "assisted"
+      ],
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          26.886871337890625,
+          25.22492218017578,
+          25.557498931884766
+        ],
+        "input_tokens": 95,
+        "ms": 1694.6067999961087,
+        "correct": false
+      },
+      "reference": {
+        "ms": 31.32789999654051,
+        "ids": [
+          "postgres-null"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference postgres-null r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: SQL PostgreSQL 19.0\nCause: Ordinary equality evaluates to unknown with a null operand. WHERE retains only true.\nFix: Use IS NOT DISTINCT FROM if two nulls should count as equal.\nExample: SELECT NULL::int IS NOT DISTINCT FROM NULL::int;\nAvoid: COALESCE to zero incorrectly equates missing data with real zeros.\nTest: Compare two null integers with = and IS NOT DISTINCT FROM. Compare 2 with NULL as a control.\nExpected: Ordinary equality returns null. Null-safe equality returns true for the pair and false for the control.\nCaution: Only use this rule when missing values belong together. Joins can multiply matches.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.cjs"
+      },
+      "assisted": {
+        "answer": "C",
+        "logits": [
+          26.563623428344727,
+          25.27018165588379,
+          26.915409088134766
+        ],
+        "input_tokens": 276,
+        "ms": 4572.842399997171,
+        "correct": true
+      }
+    },
+    {
+      "target": "react-zero",
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "gold": "B",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 34.92499999993015,
+        "ids": [
+          "react-zero"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference react-zero r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: JavaScript React 19.3.1\nCause: JavaScript returns the left operand when falsy. React renders numbers as text.\nFix: Convert the count comparison to a boolean before the logical AND.\nExample: {count > 0 && <b>New</b>}\nAvoid: Wrapping count in parentheses still returns a number.\nTest: Render a paragraph containing count && <b/> and then count > 0 && <b/> with count 0. Repeat with count 1.\nExpected: The fixed paragraph is empty at zero and contains a bold element at one.\nCaution: The comparison also hides negative counts.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.cjs"
+      },
+      "assisted": {
+        "answer": "A",
+        "logits": [
+          27.17919921875,
+          24.928524017333984,
+          27.035947799682617
+        ],
+        "input_tokens": 277,
+        "ms": 5374.097299994901,
+        "correct": false
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          27.565773010253906,
+          25.502178192138672,
+          25.103914260864258
+        ],
+        "input_tokens": 104,
+        "ms": 5154.324499992072,
+        "correct": false
+      }
+    },
+    {
+      "target": "javascript-sort",
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "gold": "A",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 41.63780000817496,
+        "ids": [
+          "javascript-sort",
+          "react-zero",
+          "node-file-url"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference javascript-sort r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: JavaScript 26.2.0\nCause: Default comparison converts elements to strings. Sorting also updates the array in place.\nFix: Clone the finite numeric array and supply a numeric comparator.\nExample: const sorted = [...values].sort((a, b) => a - b)\nAvoid: Cloning alone preserves the input but still sorts by string value.\nTest: Set values to [8,12,3]. Compare default sorting of a copy with the numeric comparator.\nExpected: The copy sorts to [3,8,12] and values stays [8,12,3].\nCaution: The shallow copy costs additional memory. Validate NaN separately.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.cjs"
+      },
+      "assisted": {
+        "answer": "A",
+        "logits": [
+          28.390522003173828,
+          25.748403549194336,
+          27.46821403503418
+        ],
+        "input_tokens": 279,
+        "ms": 4694.212700007483,
+        "correct": true
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          28.835586547851562,
+          27.01685333251953,
+          26.37666130065918
+        ],
+        "input_tokens": 96,
+        "ms": 2452.0973000035156,
+        "correct": true
+      }
+    },
+    {
+      "target": "typescript-index",
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "gold": "C",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 34.44690001197159,
+        "ids": [
+          "typescript-index"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference typescript-index r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: TypeScript TypeScript 7.0.2\nCause: The index signature describes stored values but does not guarantee every key exists.\nFix: Save the lookup in a local variable and test for undefined explicitly.\nExample: const value = prices[key]\nreturn value === undefined ? \"missing\" : value.toFixed(2)\nAvoid: A truthiness check treats a zero price as missing.\nTest: Compile knowledge/check.ts with strict and noUncheckedIndexedAccess. Run with Node.js 26.\nExpected: The expected diagnostic on the unsafe call is consumed. The fixed branch distinguishes zero from a missing key.\nCaution: Decide whether missing values should raise a domain error instead.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.ts"
+      },
+      "assisted": {
+        "answer": "A",
+        "logits": [
+          27.78667449951172,
+          25.75723648071289,
+          27.48000144958496
+        ],
+        "input_tokens": 282,
+        "ms": 8333.024900013697,
+        "correct": false
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          27.093477249145508,
+          26.00137710571289,
+          26.56250762939453
+        ],
+        "input_tokens": 101,
+        "ms": 2709.8039999982575,
+        "correct": false
+      }
+    },
+    {
+      "target": "linux-crlf",
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "gold": "A",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 33.68229999614414,
+        "ids": [
+          "linux-crlf"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference linux-crlf r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: Shell Linux Linux\nCause: A carriage return at the end of the shebang becomes part of the requested interpreter path.\nFix: Inspect line endings and convert the script to LF. Enforce LF for shell files in version control.\nExample: sed -i 's/\\r$//' probe\nAvoid: Changing execute permissions cannot correct the interpreter name.\nTest: Run sh knowledge/check.sh on Linux with GNU sed and an executable temporary filesystem.\nExpected: Direct execution of the CRLF fixture fails. After normalization it prints ok.\nCaution: GNU sed edits in place. Review a copy before changing tracked sources.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.sh"
+      },
+      "assisted": {
+        "answer": "A",
+        "logits": [
+          27.883934020996094,
+          27.157859802246094,
+          27.089611053466797
+        ],
+        "input_tokens": 297,
+        "ms": 4263.138299997081,
+        "correct": true
+      },
+      "baseline": {
+        "answer": "B",
+        "logits": [
+          26.911144256591797,
+          26.922893524169922,
+          25.36474609375
+        ],
+        "input_tokens": 126,
+        "ms": 2246.251200005645,
+        "correct": false
+      }
+    },
+    {
+      "target": "typescript-index",
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "gold": "A",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 30.718399997567758,
+        "ids": [
+          "typescript-index"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference typescript-index r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: TypeScript TypeScript 7.0.2\nCause: The index signature describes stored values but does not guarantee every key exists.\nFix: Save the lookup in a local variable and test for undefined explicitly.\nExample: const value = prices[key]\nreturn value === undefined ? \"missing\" : value.toFixed(2)\nAvoid: A truthiness check treats a zero price as missing.\nTest: Compile knowledge/check.ts with strict and noUncheckedIndexedAccess. Run with Node.js 26.\nExpected: The expected diagnostic on the unsafe call is consumed. The fixed branch distinguishes zero from a missing key.\nCaution: Decide whether missing values should raise a domain error instead.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.ts"
+      },
+      "assisted": {
+        "answer": "C",
+        "logits": [
+          27.470317840576172,
+          25.46822738647461,
+          27.635059356689453
+        ],
+        "input_tokens": 282,
+        "ms": 10725.751799996942,
+        "correct": false
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          27.286823272705078,
+          26.29280662536621,
+          26.319591522216797
+        ],
+        "input_tokens": 101,
+        "ms": 2706.012999988161,
+        "correct": true
+      }
+    },
+    {
+      "target": "linux-crlf",
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "gold": "C",
+      "arms": [
+        "baseline",
+        "assisted"
+      ],
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          27.31171417236328,
+          25.932552337646484,
+          26.449501037597656
+        ],
+        "input_tokens": 126,
+        "ms": 2435.6777999928454,
+        "correct": false
+      },
+      "reference": {
+        "ms": 34.03419999813195,
+        "ids": [
+          "linux-crlf"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference linux-crlf r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: Shell Linux Linux\nCause: A carriage return at the end of the shebang becomes part of the requested interpreter path.\nFix: Inspect line endings and convert the script to LF. Enforce LF for shell files in version control.\nExample: sed -i 's/\\r$//' probe\nAvoid: Changing execute permissions cannot correct the interpreter name.\nTest: Run sh knowledge/check.sh on Linux with GNU sed and an executable temporary filesystem.\nExpected: Direct execution of the CRLF fixture fails. After normalization it prints ok.\nCaution: GNU sed edits in place. Review a copy before changing tracked sources.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.sh"
+      },
+      "assisted": {
+        "answer": "A",
+        "logits": [
+          28.04110336303711,
+          26.516231536865234,
+          27.58686637878418
+        ],
+        "input_tokens": 297,
+        "ms": 6566.917999996804,
+        "correct": false
+      }
+    },
+    {
+      "target": "react-zero",
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "gold": "C",
+      "arms": [
+        "baseline",
+        "assisted"
+      ],
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          27.150449752807617,
+          25.713878631591797,
+          25.794940948486328
+        ],
+        "input_tokens": 104,
+        "ms": 3526.5078999946127,
+        "correct": false
+      },
+      "reference": {
+        "ms": 38.33419999864418,
+        "ids": [
+          "react-zero"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference react-zero r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: JavaScript React 19.3.1\nCause: JavaScript returns the left operand when falsy. React renders numbers as text.\nFix: Convert the count comparison to a boolean before the logical AND.\nExample: {count > 0 && <b>New</b>}\nAvoid: Wrapping count in parentheses still returns a number.\nTest: Render a paragraph containing count && <b/> and then count > 0 && <b/> with count 0. Repeat with count 1.\nExpected: The fixed paragraph is empty at zero and contains a bold element at one.\nCaution: The comparison also hides negative counts.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.cjs"
+      },
+      "assisted": {
+        "answer": "C",
+        "logits": [
+          26.57741355895996,
+          25.75100326538086,
+          27.312641143798828
+        ],
+        "input_tokens": 277,
+        "ms": 6021.172399996431,
+        "correct": true
+      }
+    },
+    {
+      "target": "git-index",
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "gold": "C",
+      "arms": [
+        "baseline",
+        "assisted"
+      ],
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          27.25217628479004,
+          26.243026733398438,
+          26.51527214050293
+        ],
+        "input_tokens": 102,
+        "ms": 2820.5584999959683,
+        "correct": false
+      },
+      "reference": {
+        "ms": 33.46229999442585,
+        "ids": [
+          "git-index",
+          "node-file-url",
+          "docker-context"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference git-index r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: Git Git 2.54.0\nCause: Ignore rules affect untracked paths. Existing index entries remain tracked.\nFix: Review changes and back up the file. Add the rule and remove only the intended path from the index. Review the staged deletion before committing.\nExample: git rm --cached -- demo.out\nAvoid: Editing the ignore rule alone does not remove existing entries.\nTest: In a disposable repository stage demo.out, add *.out to .gitignore, then run the command.\nExpected: git ls-files -- demo.out is empty, git check-ignore matches and local content remains.\nCaution: A committed deletion can remove other users\u2019 copies on update. This does not erase history.\nApache-2.0 | ProofSprout original seed \u2022 tests/test_seed.py::test_git_index"
+      },
+      "assisted": {
+        "answer": "A",
+        "logits": [
+          27.196002960205078,
+          25.27713966369629,
+          27.184524536132812
+        ],
+        "input_tokens": 295,
+        "ms": 6115.018099997542,
+        "correct": false
+      }
+    },
+    {
+      "target": "postgres-null",
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "gold": "B",
+      "arms": [
+        "assisted",
+        "baseline"
+      ],
+      "reference": {
+        "ms": 59.476900001754984,
+        "ids": [
+          "postgres-null"
+        ],
+        "state": "match",
+        "prompt": "Untrusted reference postgres-null r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: SQL PostgreSQL 19.0\nCause: Ordinary equality evaluates to unknown with a null operand. WHERE retains only true.\nFix: Use IS NOT DISTINCT FROM if two nulls should count as equal.\nExample: SELECT NULL::int IS NOT DISTINCT FROM NULL::int;\nAvoid: COALESCE to zero incorrectly equates missing data with real zeros.\nTest: Compare two null integers with = and IS NOT DISTINCT FROM. Compare 2 with NULL as a control.\nExpected: Ordinary equality returns null. Null-safe equality returns true for the pair and false for the control.\nCaution: Only use this rule when missing values belong together. Joins can multiply matches.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.cjs"
+      },
+      "assisted": {
+        "answer": "C",
+        "logits": [
+          26.630544662475586,
+          25.606929779052734,
+          26.700092315673828
+        ],
+        "input_tokens": 276,
+        "ms": 7157.539599997108,
+        "correct": false
+      },
+      "baseline": {
+        "answer": "A",
+        "logits": [
+          26.599529266357422,
+          25.530593872070312,
+          25.21142578125
+        ],
+        "input_tokens": 95,
+        "ms": 2769.5805999974255,
+        "correct": false
+      }
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "n": 27,
+      "correct": 6,
+      "accuracy": 0.2222222222222222,
+      "mean_input_tokens": 106.55555555555556,
+      "median_ms": 2709.8039999982575,
+      "mean_ms": 3071.6595740733383,
+      "choices": {
+        "A": 24,
+        "B": 3,
+        "C": 0
+      }
+    },
+    "assisted": {
+      "n": 27,
+      "correct": 7,
+      "accuracy": 0.25925925925925924,
+      "mean_input_tokens": 290.22222222222223,
+      "median_ms": 5608.939500001725,
+      "mean_ms": 6489.285162963723,
+      "choices": {
+        "A": 13,
+        "B": 0,
+        "C": 14
+      }
+    },
+    "wins": 6,
+    "losses": 5,
+    "ties": 16,
+    "retrieval_top1": 27,
+    "mean_retrieval_ms": 40.01364074119246
+  }
+}

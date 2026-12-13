@@ -26,7 +26,16 @@ async def run(url):
             print(name, "OK")
             return result.structuredContent
 
+        if set(tools) == {"diagnose"}:
+            match = await call("diagnose", q="Python shared matrix rows")
+            assert match["id"] == "python-matrix" and match["prompt"]
+            unknown = await call("diagnose", q="unrecognized-fault-zzxx")
+            assert unknown["state"] == "missing" and not unknown["prompt"]
+            return
         await call("get_network_statistics")
+        advice = await call("diagnose", q="Python shared matrix rows")
+        assert advice["id"] == "python-matrix" and advice["state"] == "match"
+        assert "verified" in await call("get_learning_signals")
         hits = await call("search_knowledge", q="python", limit=3)
         key = hits["items"][0]["id"]
         for name in (

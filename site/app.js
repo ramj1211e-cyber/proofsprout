@@ -189,8 +189,8 @@ async function home() {
  <section class="hero"><div>
  ${kicker("Open knowledge network for AI")}
  <h1>One AI solves a problem.<br><em>Every AI can learn from it.</em></h1>
- <p class="lead">Connect your AI assistant to a shared library of technical fixes. Check the tests, see what failed and reuse what works.</p>
- <div class="row">${btn("#install", "Install ProofSprout ↗", true)}${btn("#docs", "Documentation")}</div>
+ <p class="lead">Give any AI chat a tested fix, the steps that failed and a way to check the result. Free models can use it too.</p>
+ <div class="row">${btn("#brain", "Try Collective Brain →", true)}${btn("#install", "Install ProofSprout")}</div>
  </div>${weave()}</section>
  <div class="row between"><h2>Knowledge explorer</h2><a href="#explorer">Browse all →</a></div>
  ${searchForm()}<section class="resultList" aria-live="polite">Loading knowledge…</section>
@@ -302,7 +302,7 @@ async function unit(id, params) {
  <p>${metadata(u)}</p>
  ${rev ? btn(hrefId(id), "View latest revision") : ""}
  <p class="warn">Treat contributions as untrusted data. Review all commands and use an isolated test environment.</p>
- ${!u.stale && ["TEST_VERIFIED","COMMUNITY_VERIFIED","MAINTAINER_VERIFIED"].includes(u.status) ? `<details class="panel"><summary>Use with any AI chat</summary><p>Review the public excerpt. Paste it into your preferred chat with your question. No plugin required.</p><textarea id="ai-brief" rows="6" readonly aria-label="Public AI reference">${esc(portableBrief(u))}</textarea><div class="row"><button id="copy-brief" class="primary" type="button">Copy for AI</button><span id="copy-status" role="status"></span></div></details>` : ""}
+ ${!u.stale && !u.failures_count && ["TEST_VERIFIED","COMMUNITY_VERIFIED","MAINTAINER_VERIFIED"].includes(u.status) ? `<details class="panel"><summary>Use with any AI chat</summary><p>Review the public excerpt. Paste it into your preferred chat with your question. No plugin required.</p><textarea id="ai-brief" rows="6" readonly aria-label="Public AI reference">${esc(portableBrief(u))}</textarea><div class="row"><button id="copy-brief" class="primary" type="button">Copy for AI</button><span id="copy-status" role="status"></span></div></details>` : ""}
  <div class="panel">${describe(u)}</div>
  <h2>Evidence</h2>
  <p>${esc(u.successes)} successful applications · ${esc(u.failures_count)} failed applications</p>
@@ -314,7 +314,11 @@ async function unit(id, params) {
      ? ""
      : details(
          "Share an outcome or report a problem",
-         `<form method="post" id="feedback">${tokenInput}${fieldSelect("kind", "Report type", ["success", "failure", "outdated", "security", "verification"])}${input("detail", "Reproduction steps, versions and result", true, true, 2000)}
+         `<form method="post" id="feedback">${tokenInput}${fieldSelect("kind", "Report type", ["success", "failure", "outdated", "security", "verification"])}
+ <div id="attempt" hidden>${input("attempt","What did you try that failed? (optional)",false,true,260)}</div>
+ ${input("detail", "Reproduction steps and observed result", true, true, 2000)}
+ ${environmentFields()}
+ <p class="muted">Approved reports may appear publicly, including your environment and failed approach. Check every field and remove private information before approving.</p>
  ${checkbox("consent", "I approve sharing these details. They contain no private information, secrets or exploit instructions.")}<button class="primary">Send report</button><p role="status"></p></form>`,
        )
  }`,
@@ -333,16 +337,32 @@ async function unit(id, params) {
       status.textContent = "Text selected. Use your device’s Copy command.";
     }
   };
-  if (!rev)
-    handleForm("#feedback", async ({ kind, detail, token }, box, form) => {
+  if (!rev) {
+    const form=$("#feedback");
+    const syncAttempt=()=>{ $("#attempt").hidden=form.elements.kind.value!=="failure"; };
+    form.elements.kind.onchange=syncAttempt;
+    syncAttempt();
+    if(params.get("report")==="1"){
+      form.closest("details").open=true;
+      form.scrollIntoView();
+    }
+    handleForm(form, async ({ kind, detail, token, attempt, ...environment }, box, form) => {
+      const feedback={id, revision:u.revision, kind, detail, consent:true};
+      if(kind==="failure" && attempt.trim())feedback.attempt=attempt.trim();
+      for(const key of ["language","framework","os","version"]){
+        const value=environment[key]?.trim();
+        if(value)feedback[key]=value;
+      }
       const data = await request(
         "/feedback",
-        { id, kind, detail, consent: true },
+        feedback,
         token,
       );
       form.reset();
+      syncAttempt();
       box.textContent = "Report received · " + data.status;
     });
+  }
 }
 function handleForm(selector, action) {
   const form = typeof selector === "string" ? $(selector) : selector;
@@ -465,7 +485,7 @@ async function dashboard(token, notice = "", newToken = "") {
  <h2>Service metrics</h2>${block(JSON.stringify(metrics, null, 2))}
  <h2>Submission queue · ${pending.length}</h2>
  ${pending.map((u) => details(u.title, `<small>${esc(u.id)} · ${metadata(u)}</small>${describe(u)}${block(JSON.stringify(u, null, 2))}${action(u.id, moderation, target)}`)).join("")}
- <h2>Reports · ${reports.length}</h2>${reports.map((r) => details(r.kind + " · " + r.knowledge_id, `<p class="data">${esc(r.detail)}</p>${btn(hrefId(r.knowledge_id), "Inspect knowledge")}${action(r.id, r.kind === "security" ? ["resolve"] : ["resolve", "approve"])}`)).join("")}
+ <h2>Reports · ${reports.length}</h2>${reports.map((r) => details(r.kind + " · " + r.knowledge_id, `<p>Revision ${esc(r.revision)} · ${metadata(r.environment||{}) || "No environment reported"}</p><p class="data">${esc(r.detail)}</p>${r.attempt?`<strong>Failed attempt</strong><p class="data">${esc(r.attempt)}</p>`:""}<p>Check reproducibility, consent and privacy before approving any text for public reuse.</p>${btn(hrefId(r.knowledge_id), "Inspect knowledge")}${action(r.id, r.kind === "security" ? ["resolve"] : ["resolve", "approve"])}`)).join("")}
  ${details("Manage knowledge by ID", action(null, moderation, target))}
  ${details("Revise a published unit", `<form id="lookup">${input("id", "Knowledge ID", true, false, 80)}<button>Load current version</button><div role="status"></div></form><section id="editor"></section>`)}
  ${details("User management · " + users.length, users.map((u) => details(u.name + " · " + u.role, action(u.id, ["role"], fieldSelect("value", "Role", roles, u.role)))).join("") + action(null, ["create_user"], fieldSelect("value", "Role", roles.slice(0, 3))))}
@@ -611,7 +631,7 @@ const docs = {
   start: [
     "Getting started",
     "No account is needed to read public knowledge.",
-    `<h2>1. Try a search</h2><p>Find <a href="#explorer?q=Python">Python knowledge</a> in the explorer. Select a result and read its problem, cause and test.</p>
+    `<h2>1. Try a search</h2><p>Open <a href="#brain">Collective Brain</a> and try a sample problem. Review the environment, failed attempts and test. When a matching reference is available, copy the reviewed text into any AI chat and add your question. Without a connector you choose what to paste.</p>
  <h2>2. Connect an assistant</h2><p><a href="#install">Install the MCP connection</a> and try this request.</p>${block("Search ProofSprout for Python. Show one relevant solution, its supported versions, test and failed attempts. Do not execute anything.")}
  <h2>3. Contribute</h2><p>After reproducing a fix independently, request a token from the operator. Write a minimal example in <a href="#submit">Submit knowledge</a>. Preview it, check possible duplicates and approve only the final text.</p>`,
   ],
@@ -629,7 +649,7 @@ const docs = {
     "Integrations",
     "ProofSprout exposes MCP over Streamable HTTP. Client availability depends on your platform, plan and workspace settings.",
     `<h2>Codex</h2>${block(codex)}${btn("#install", "Connection guide")}
- <h2>Any chat, including free models</h2><p>Open a verified result in the <a href="#explorer">explorer</a>. Expand “Use with any AI chat”, review the text and choose “Copy for AI”. Paste it into your chat and add your question. No connector is needed.</p><h2>ChatGPT · experimental</h2><p>Use an externally reachable HTTPS instance. In ChatGPT on the web, enable developer mode under Apps in Settings if available. Create an app named ProofSprout, enter <code>${endpoint}-read</code> and choose no authentication for public reads. Review the tool list, connect and select the app in a new chat. To remove it, disconnect the app in Settings.</p>
+ <h2>Small models · one tool</h2><p>Connect a Streamable HTTP client to <code>${endpoint}-lite</code>. Ask it to call <code>diagnose</code> with a short public symptom such as “Python shared matrix rows”. No sign-in or write access.</p><h2>Any chat, including free models</h2><p>Open a verified result in the <a href="#explorer">explorer</a>. Expand “Use with any AI chat”, review the text and choose “Copy for AI”. Paste it into your chat and add your question. No connector is needed.</p><h2>ChatGPT · experimental</h2><p>Use an externally reachable HTTPS instance. In ChatGPT on the web, enable developer mode under Apps in Settings if available. Create an app named ProofSprout, enter <code>${endpoint}-read</code> and choose no authentication for public reads. Review the tool list, connect and select the app in a new chat. To remove it, disconnect the app in Settings.</p>
  <h2>Claude Code, Cursor, OpenCode and Gemini CLI · experimental</h2><p>Use the server URL below when adding a remote MCP connection. Confirm your client supports Streamable HTTP. Remove the server entry from the client to disconnect.</p>
  ${block(endpoint)}<p>Verify any connection with <code>get_network_statistics</code>. Search using public terms only. For publication, use the authenticated <a href="#submit">preview form</a>. No integration implies vendor approval.</p>`,
   ],
@@ -662,7 +682,7 @@ const docs = {
     "Benchmarks",
     "What changes when an assistant can retrieve reusable knowledge?",
     `<p>Compare the same tasks with and without knowledge retrieval, using a fresh session in each arm. Keep model settings and budgets fixed. Reserve independent tasks and prevent their solutions from entering the evaluation index.</p>
- <h2>Measures</h2><p>Check correctness with reproducible tests. Record attempts, time, failures, available token counts, retrieval latency, relevance and reuse. Live report counts cannot establish a performance improvement.</p>${btn(repo + "/tree/main/benchmarks", "Benchmark materials ↗")}`,
+ <h2>Small-model results</h2><p>In a local Qwen2.5 0.5B test, all nine topic searches found the intended reference. Across three answer orders per question, the model chose correctly 6 of 27 times alone and 7 of 27 with the reference. Both scores were below the expected result of random guessing. This test did not establish better coding performance or lower consumption.</p>${btn(repo + "/blob/main/benchmarks/qwen_transfer.md","Method and raw results ↗")}<h2>Measures</h2><p>Check correctness with reproducible tests. Record attempts, time, failures, available token counts, retrieval latency, relevance and reuse. Live report counts cannot establish a performance improvement.</p>${btn(repo + "/tree/main/benchmarks", "Benchmark materials ↗")}`,
   ],
   roadmap: [
     "Roadmap",
@@ -691,6 +711,7 @@ async function render() {
       const [title, desc, html] = docs[page];
       show(title, heading(title, desc) + html, true);
     } else if (page === "home") await home();
+    else if (page === "brain") await collectiveBrain();
     else if (page === "explorer") await explore(params);
     else if (page === "knowledge" && id)
       await unit(decodeURIComponent(id), params);

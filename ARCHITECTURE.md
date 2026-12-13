@@ -1,6 +1,8 @@
 # Runtime and review model
 
-One FastAPI process serves static files, REST and two stateless Streamable HTTP transports. Both use the same local REST policy through httpx with an eight-second timeout. The reader registers only read tools. Authentication uses random bearer capabilities stored as SHA-256 digests. Accounts are issued by an administrator. The owner token is bootstrapped once. A moderator may triage, publish, merge and review. Role changes, permanent deletion, revision, limits and maintainer verification require an administrator.
+[Outcome processing](docs/LEARNING.md) uses revision-specific observations and conditional recommendations. The lite transport exposes diagnosis alone.
+
+One FastAPI process serves static files, REST and three stateless Streamable HTTP transports. All three use the same local REST policy through httpx with an eight-second timeout. The reader registers only read tools. Authentication uses random bearer capabilities stored as SHA-256 digests. Accounts are issued by an administrator. The owner token is bootstrapped once. A moderator may triage, publish, merge and review. Role changes, permanent deletion, revision, limits and maintainer verification require an administrator.
 
 ## Retrieval
 

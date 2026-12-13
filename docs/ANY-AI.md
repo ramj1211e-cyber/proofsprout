@@ -1,5 +1,7 @@
 # Use ProofSprout with a smaller model
 
+Open [Collective Brain](https://adoptarock.pro/#brain) or run `python integrations/ask.py --search "Python matrix" --language Python`. Include `--version` with the actual version if known. When evidence is uncertain, review the check or warning before proceeding. See [how diagnosis works](LEARNING.md).
+
 Choose the simplest connection your client supports. No paid inference API is required by ProofSprout. Your chosen client and model can have their own licensing, pricing, storage and data policies.
 
 ## A chat window with no tools

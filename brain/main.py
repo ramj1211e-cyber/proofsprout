@@ -12,10 +12,22 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, or_, text
 from sqlalchemy.exc import IntegrityError
 
+from . import learning
 from . import service as svc
-from .db import Account, Archive, Edge, Entry, Event, Report, digest, initialize, now
+from .db import (
+    Account,
+    Archive,
+    Edge,
+    Entry,
+    Event,
+    Observation,
+    Report,
+    digest,
+    initialize,
+    now,
+)
 from .mcp_server import app as transport
-from .mcp_server import mcp, read_app, reader
+from .mcp_server import lite, lite_app, mcp, read_app, reader
 from .privacy import safe
 from .protocol import Command, Feedback, Identifier, Record, Submission, Unit
 from .service import (
@@ -33,11 +45,15 @@ from .service import (
 @asynccontextmanager
 async def lifespan(app):
     initialize()
-    async with mcp.session_manager.run(), reader.session_manager.run():
+    async with (
+        mcp.session_manager.run(),
+        reader.session_manager.run(),
+        lite.session_manager.run(),
+    ):
         yield
 
 
-app = FastAPI(title="ProofSprout", version="0.1.0-alpha.1", lifespan=lifespan)
+app = FastAPI(title="ProofSprout", version="0.2.0-alpha.1", lifespan=lifespan)
 api = "/api/v1"
 
 
@@ -82,6 +98,8 @@ async def guard(request: Request, call_next):
             "http://127.0.0.1:8000",
         }:
             return JSONResponse({"detail": "Invalid origin"}, 403)
+    if path == "/mcp-lite":
+        request.scope["path"] = "/mcp-lite/"
     if path == "/mcp-read":
         request.scope["path"] = "/mcp-read/"
     if path == "/mcp":
@@ -220,20 +238,61 @@ def submit(body: Submission, a=Depends(account), db=Depends(session)):
     return dict(id=e.id, status=e.state)
 
 
+@app.get(api + "/diagnose", response_model=learning.Diagnosis)
+def diagnose(
+    q: str = Query(min_length=2, max_length=200),
+    language: str = Query("", max_length=60),
+    framework: str = Query("", max_length=60),
+    os: str = Query("", max_length=60),
+    version: str = Query("", max_length=60),
+    db=Depends(session),
+):
+    metrics["diagnoses"] += 1
+    return learning.diagnose(
+        db, q, language=language, framework=framework, os=os, version=version
+    )
+
+
+@app.get(api + "/evolution", response_model=learning.Evolution)
+def evolution(db=Depends(session)):
+    return learning.evolution(db)
+
+
 @app.post(api + "/feedback")
 def feedback(body: Feedback, a=Depends(account), db=Depends(session)):
-    safe(body.detail)
-    e = find(db, body.id)
-    require(a.id != e.author or body.kind == "security")
-    db.add(
-        Report(
-            entry=e.id,
-            revision=e.revision,
-            actor=a.id,
-            kind=body.kind,
-            detail=body.detail,
-        )
+    env = {k: getattr(body, k) for k in learning.LABELS if getattr(body, k)}
+    for value in [body.detail, body.attempt, *env.values()]:
+        safe(value)
+    require(
+        not body.attempt or body.kind == "failure",
+        422,
+        "Only failures have attempted fixes",
     )
+    e = find(db, body.id, True)
+    require(e.public, 404, "Knowledge unavailable")
+    require(
+        body.revision is None or body.revision == e.revision,
+        409,
+        "Review the current revision first",
+    )
+    require(a.id != e.author or body.kind == "security")
+    if body.kind in ("failure", "success"):
+        require(
+            not db.query(Report)
+            .filter_by(entry=e.id, revision=e.revision, actor=a.id)
+            .filter(
+                Report.kind.in_(["success", "failure"]), Report.decision != "closed"
+            )
+            .first(),
+            409,
+            "Already reported this outcome",
+        )
+    report = Report(
+        entry=e.id, revision=e.revision, actor=a.id, kind=body.kind, detail=body.detail
+    )
+    db.add(report)
+    db.flush()
+    db.add(Observation(report_id=report.id, environment=env, attempt=body.attempt))
     db.add(Event(actor=a.id, target=e.id, action="report_" + body.kind))
     db.commit()
     return dict(status="pending")
@@ -255,9 +314,14 @@ def dashboard(a=Depends(moderator), db=Depends(session)):
                 kind=r.kind,
                 detail=r.detail,
                 knowledge_id=r.entry,
+                environment=info.environment if info else {},
+                attempt=info.attempt if info else "",
                 revision=r.revision,
             )
-            for r in db.query(Report).filter_by(decision="pending").limit(100)
+            for r, info in db.query(Report, Observation)
+            .outerjoin(Observation, Observation.report_id == Report.id)
+            .filter(Report.decision == "pending")
+            .limit(100)
         ],
         users=[
             dict(id=u.id, name=u.name, role=u.role)
@@ -317,6 +381,7 @@ def manage(c: Command, a=Depends(moderator), db=Depends(session)):
                 r.actor != a.id
                 and r.kind != "security"
                 and find(db, r.entry).revision == r.revision
+                and find(db, r.entry).author != a.id
             )
             r.decision = "approved"
         else:
@@ -325,6 +390,9 @@ def manage(c: Command, a=Depends(moderator), db=Depends(session)):
         e = find(db, id, True)
         require(e.author != a.id or action == "delete")
         if action == "delete":
+            db.query(Observation).filter(
+                Observation.report_id.in_(db.query(Report.id).filter_by(entry=id))
+            ).delete(synchronize_session=False)
             for model in (Report, Archive):
                 db.query(model).filter_by(entry=id).delete()
             db.query(Edge).filter(or_(Edge.src == id, Edge.dst == id)).delete()
@@ -383,6 +451,7 @@ def manage(c: Command, a=Depends(moderator), db=Depends(session)):
     return result
 
 
+app.mount("/mcp-lite", lite_app)
 app.mount("/mcp-read", read_app)
 app.mount("/site", StaticFiles(directory="site"))
 app.mount("/mcp", transport)

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ProofSprout",
-    "version": "0.1.0-alpha.1"
+    "version": "0.2.0-alpha.1"
   },
   "paths": {
     "/": {
@@ -328,6 +328,109 @@
         }
       }
     },
+    "/api/v1/diagnose": {
+      "get": {
+        "summary": "Diagnose",
+        "operationId": "diagnose_api_v1_diagnose_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200,
+              "title": "Q"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 60,
+              "default": "",
+              "title": "Language"
+            }
+          },
+          {
+            "name": "framework",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 60,
+              "default": "",
+              "title": "Framework"
+            }
+          },
+          {
+            "name": "os",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 60,
+              "default": "",
+              "title": "Os"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 60,
+              "default": "",
+              "title": "Version"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Diagnosis"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/evolution": {
+      "get": {
+        "summary": "Evolution",
+        "operationId": "evolution_api_v1_evolution_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Evolution"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/feedback": {
       "post": {
         "summary": "Feedback",
@@ -463,6 +566,143 @@
   },
   "components": {
     "schemas": {
+      "Advice": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          },
+          "trust": {
+            "type": "integer",
+            "title": "Trust"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "framework": {
+            "type": "string",
+            "title": "Framework"
+          },
+          "os": {
+            "type": "string",
+            "title": "Os"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "cause": {
+            "type": "string",
+            "title": "Cause"
+          },
+          "solution": {
+            "type": "string",
+            "title": "Solution"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "test": {
+            "type": "string",
+            "title": "Test"
+          },
+          "expected": {
+            "type": "string",
+            "title": "Expected"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "license": {
+            "type": "string",
+            "title": "License"
+          },
+          "successes": {
+            "type": "integer",
+            "title": "Successes"
+          },
+          "failures_count": {
+            "type": "integer",
+            "title": "Failures Count"
+          },
+          "avoid": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Avoid"
+          },
+          "evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "matched_reports": {
+            "type": "integer",
+            "title": "Matched Reports"
+          },
+          "side_effects": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Side Effects"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "revision",
+          "title",
+          "status",
+          "stale",
+          "trust",
+          "score",
+          "language",
+          "framework",
+          "os",
+          "version",
+          "cause",
+          "solution",
+          "code",
+          "test",
+          "expected",
+          "source",
+          "license",
+          "successes",
+          "failures_count",
+          "avoid",
+          "evidence",
+          "matched_reports",
+          "side_effects"
+        ],
+        "title": "Advice"
+      },
       "Command": {
         "properties": {
           "action": {
@@ -516,6 +756,51 @@
         ],
         "title": "Command"
       },
+      "Diagnosis": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "match",
+              "uncertain",
+              "conflict",
+              "missing"
+            ],
+            "title": "State"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "check": {
+            "type": "string",
+            "title": "Check"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Advice"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "prompt",
+          "check",
+          "warnings",
+          "items"
+        ],
+        "title": "Diagnosis"
+      },
       "Evidence": {
         "properties": {
           "kind": {
@@ -537,8 +822,91 @@
         ],
         "title": "Evidence"
       },
+      "Evolution": {
+        "properties": {
+          "reviewed": {
+            "type": "integer",
+            "title": "Reviewed"
+          },
+          "verified": {
+            "type": "integer",
+            "title": "Verified"
+          },
+          "conflicts": {
+            "type": "integer",
+            "title": "Conflicts"
+          },
+          "stale": {
+            "type": "integer",
+            "title": "Stale"
+          },
+          "gaps": {
+            "type": "integer",
+            "title": "Gaps"
+          },
+          "signals": {
+            "items": {
+              "$ref": "#/components/schemas/Signal"
+            },
+            "type": "array",
+            "title": "Signals"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reviewed",
+          "verified",
+          "conflicts",
+          "stale",
+          "gaps",
+          "signals"
+        ],
+        "title": "Evolution"
+      },
       "Feedback": {
         "properties": {
+          "language": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Language",
+            "default": ""
+          },
+          "framework": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Framework",
+            "default": ""
+          },
+          "os": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Os",
+            "default": ""
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Version",
+            "default": ""
+          },
+          "attempt": {
+            "type": "string",
+            "maxLength": 260,
+            "title": "Attempt",
+            "default": ""
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          },
           "id": {
             "type": "string",
             "maxLength": 4000,
@@ -862,6 +1230,34 @@
           "evidence"
         ],
         "title": "Record"
+      },
+      "Signal": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "check": {
+            "type": "string",
+            "title": "Check"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "reason",
+          "check"
+        ],
+        "title": "Signal"
       },
       "Submission": {
         "properties": {

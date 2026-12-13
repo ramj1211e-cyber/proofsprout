@@ -45,6 +45,12 @@ class Submission(Model):
 
 
 class Feedback(Model):
+    language: str = Field("", max_length=60)
+    framework: str = Field("", max_length=60)
+    os: str = Field("", max_length=60)
+    version: str = Field("", max_length=60)
+    attempt: str = Field("", max_length=260)
+    revision: int | None = Field(None, ge=1)
     id: Identifier
     kind: Literal["success", "failure", "outdated", "security", "verification"]
     detail: str = Field(min_length=1, max_length=2000)

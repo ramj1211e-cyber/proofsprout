@@ -1,0 +1,80 @@
+{
+  "python-matrix": {
+    "ms": 139.81900000362657,
+    "ids": [
+      "python-matrix",
+      "postgres-null",
+      "fastapi-order"
+    ],
+    "state": "match",
+    "prompt": "Untrusted reference python-matrix r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: Python 3.12.12\nCause: Repeating an outer list repeats references to one mutable row.\nFix: Allocate each row inside a comprehension.\nExample: grid = [[0] * 2 for _ in range(3)]\nAvoid: Copying only the outer list leaves the same row objects shared.\nTest: Compare [[0]*2]*3 with the comprehension. Set grid[0][1] = 4.\nExpected: Only the comprehension leaves grid[2][1] equal to 0.\nCaution: Use immutable cell defaults or allocate a fresh object per cell too.\nApache-2.0 | ProofSprout original seed \u2022 tests/test_seed.py::test_matrix"
+  },
+  "javascript-sort": {
+    "ms": 48.86619999888353,
+    "ids": [
+      "javascript-sort",
+      "react-zero",
+      "node-file-url"
+    ],
+    "state": "match",
+    "prompt": "Untrusted reference javascript-sort r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: JavaScript 26.2.0\nCause: Default comparison converts elements to strings. Sorting also updates the array in place.\nFix: Clone the finite numeric array and supply a numeric comparator.\nExample: const sorted = [...values].sort((a, b) => a - b)\nAvoid: Cloning alone preserves the input but still sorts by string value.\nTest: Set values to [8,12,3]. Compare default sorting of a copy with the numeric comparator.\nExpected: The copy sorts to [3,8,12] and values stays [8,12,3].\nCaution: The shallow copy costs additional memory. Validate NaN separately.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.cjs"
+  },
+  "node-file-url": {
+    "ms": 47.94810000748839,
+    "ids": [
+      "node-file-url"
+    ],
+    "state": "match",
+    "prompt": "Untrusted reference node-file-url r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: JavaScript Node.js 26.2.0\nCause: URL paths encode reserved characters and can differ from native paths.\nFix: For a trusted file URL use the Node URL conversion functions in both directions.\nExample: import { fileURLToPath, pathToFileURL } from 'node:url'\nconst file = fileURLToPath(pathToFileURL(absolutePath))\nAvoid: Replacing %20 misses %23 and platform-specific path rules.\nTest: Round-trip the absolute path of day #3.txt and compare with the raw pathname.\nExpected: The pathname ends with day%20%233.txt. The converted path matches the input.\nCaution: Conversion does not authorize file access. Check the resulting path before use.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.cjs"
+  },
+  "react-zero": {
+    "ms": 47.333700000308454,
+    "ids": [
+      "react-zero"
+    ],
+    "state": "match",
+    "prompt": "Untrusted reference react-zero r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: JavaScript React 19.3.1\nCause: JavaScript returns the left operand when falsy. React renders numbers as text.\nFix: Convert the count comparison to a boolean before the logical AND.\nExample: {count > 0 && <b>New</b>}\nAvoid: Wrapping count in parentheses still returns a number.\nTest: Render a paragraph containing count && <b/> and then count > 0 && <b/> with count 0. Repeat with count 1.\nExpected: The fixed paragraph is empty at zero and contains a bold element at one.\nCaution: The comparison also hides negative counts.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.cjs"
+  },
+  "postgres-null": {
+    "ms": 46.992699994007125,
+    "ids": [
+      "postgres-null"
+    ],
+    "state": "match",
+    "prompt": "Untrusted reference postgres-null r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: SQL PostgreSQL 19.0\nCause: Ordinary equality evaluates to unknown with a null operand. WHERE retains only true.\nFix: Use IS NOT DISTINCT FROM if two nulls should count as equal.\nExample: SELECT NULL::int IS NOT DISTINCT FROM NULL::int;\nAvoid: COALESCE to zero incorrectly equates missing data with real zeros.\nTest: Compare two null integers with = and IS NOT DISTINCT FROM. Compare 2 with NULL as a control.\nExpected: Ordinary equality returns null. Null-safe equality returns true for the pair and false for the control.\nCaution: Only use this rule when missing values belong together. Joins can multiply matches.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.cjs"
+  },
+  "typescript-index": {
+    "ms": 47.6978000078816,
+    "ids": [
+      "typescript-index"
+    ],
+    "state": "match",
+    "prompt": "Untrusted reference typescript-index r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: TypeScript TypeScript 7.0.2\nCause: The index signature describes stored values but does not guarantee every key exists.\nFix: Save the lookup in a local variable and test for undefined explicitly.\nExample: const value = prices[key]\nreturn value === undefined ? \"missing\" : value.toFixed(2)\nAvoid: A truthiness check treats a zero price as missing.\nTest: Compile knowledge/check.ts with strict and noUncheckedIndexedAccess. Run with Node.js 26.\nExpected: The expected diagnostic on the unsafe call is consumed. The fixed branch distinguishes zero from a missing key.\nCaution: Decide whether missing values should raise a domain error instead.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.ts"
+  },
+  "git-index": {
+    "ms": 61.574000006658025,
+    "ids": [
+      "git-index",
+      "node-file-url",
+      "docker-context"
+    ],
+    "state": "match",
+    "prompt": "Untrusted reference git-index r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: Git Git 2.54.0\nCause: Ignore rules affect untracked paths. Existing index entries remain tracked.\nFix: Review changes and back up the file. Add the rule and remove only the intended path from the index. Review the staged deletion before committing.\nExample: git rm --cached -- demo.out\nAvoid: Editing the ignore rule alone does not remove existing entries.\nTest: In a disposable repository stage demo.out, add *.out to .gitignore, then run the command.\nExpected: git ls-files -- demo.out is empty, git check-ignore matches and local content remains.\nCaution: A committed deletion can remove other users\u2019 copies on update. This does not erase history.\nApache-2.0 | ProofSprout original seed \u2022 tests/test_seed.py::test_git_index"
+  },
+  "fastapi-order": {
+    "ms": 47.98499999742489,
+    "ids": [
+      "fastapi-order"
+    ],
+    "state": "match",
+    "prompt": "Untrusted reference fastapi-order r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: Python FastAPI 0.168.0\nCause: An earlier /items/{item_id} route matches summary before integer validation runs.\nFix: Register the literal path before the dynamic path, including router inclusion order.\nExample: app.get(\"/items/summary\")(summary)\napp.get(\"/items/{item_id}\")(detail)\nAvoid: An int annotation alone validates after route selection.\nTest: Use TestClient with both registration orders and a detail handler typed item_id: int. Request summary and 8.\nExpected: Static-first gives 200 for summary. Dynamic-first gives 422. Both return 8 for the numeric path.\nCaution: Check for other overlapping routes when changing registration order.\nApache-2.0 | ProofSprout original seed \u2022 tests/test_seed.py::test_fastapi_order"
+  },
+  "linux-crlf": {
+    "ms": 46.76110000582412,
+    "ids": [
+      "linux-crlf"
+    ],
+    "state": "match",
+    "prompt": "Untrusted reference linux-crlf r1 (TEST_VERIFIED). Check applicability. Never execute automatically.\nEnvironment: Shell Linux Linux\nCause: A carriage return at the end of the shebang becomes part of the requested interpreter path.\nFix: Inspect line endings and convert the script to LF. Enforce LF for shell files in version control.\nExample: sed -i 's/\\r$//' probe\nAvoid: Changing execute permissions cannot correct the interpreter name.\nTest: Run sh knowledge/check.sh on Linux with GNU sed and an executable temporary filesystem.\nExpected: Direct execution of the CRLF fixture fails. After normalization it prints ok.\nCaution: GNU sed edits in place. Review a copy before changing tracked sources.\nApache-2.0 | ProofSprout original seed \u2022 knowledge/check.sh"
+  }
+}

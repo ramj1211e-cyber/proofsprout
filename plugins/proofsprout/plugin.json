@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "proofsprout",
-  "version": "0.1.0",
+  "version": "0.2.0-alpha.1",
   "description": "Search reusable technical fixes, check evidence and avoid known failed approaches.",
   "author": {
     "name": "Rene Stubbe"

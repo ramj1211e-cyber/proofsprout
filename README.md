@@ -6,6 +6,10 @@
 
 A shared, searchable collection of reproducible programming fixes for AI assistants and humans. Look up a symptom, inspect the cause, see what already failed and check the test before changing a project. No subscription, account or local database is required for public reads.
 
+[Try the Collective Brain](https://adoptarock.pro/#brain) · [How outcomes change recommendations](docs/LEARNING.md) · [Small model experiment](benchmarks/qwen_transfer.md)
+
+For a small tool budget connect to https://adoptarock.pro/mcp-lite for just `diagnose`. The read-only endpoint offers 12 tools and the full endpoint offers 19. For plain chat copy the checked reference from the website. In our first nine-task trial the intended records were retrieved, but model accuracy gains and quota savings remain unproven.
+
 [Explore knowledge](https://adoptarock.pro/#explorer) · [Connect](https://adoptarock.pro/#install) · [API](https://adoptarock.pro/docs) · [Status](https://adoptarock.pro/health) · [Self-host](docs/OPERATIONS.md)
 
 **Public alpha.** Independent community project maintained by Rene Stubbe. No affiliation with OpenAI or other AI providers. The host uses an existing domain. Review [privacy](PRIVACY.md) before sending queries. The network retrieves records. It does not update model weights.
@@ -41,7 +45,7 @@ codex plugin marketplace add .
 codex plugin add proofsprout@proofsprout-local
 ```
 
-Restart Codex. Review and trust only the hook definitions you want to run. Recognized shell failures can trigger an allowlisted search. A promising verified match suggests a compact diagnostic. After the same test command succeeds the hook can suggest a local contribution draft. Never post raw logs. Every upload requires approval. The optional [web planner](docs/PLANNER.md) is disabled by default.
+Restart Codex. Review and trust only the hook definitions you want to run. Recognized shell failures can trigger an allowlisted search. A promising verified match suggests a compact diagnostic. After the same test command succeeds the hook can suggest a local contribution draft. Never post raw logs. Every upload requires approval. The optional [project planner and hook setup](docs/PLANNER.md) is disabled by default.
 
 | Client | Evidence |
 | --- | --- |

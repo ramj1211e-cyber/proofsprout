@@ -1,6 +1,6 @@
 [project]
 name = "proofsprout"
-version = "0.1.0.dev1"
+version = "0.2.0a1"
 requires-python = ">=3.12,<3.14"
 dependencies = [
  "fastapi>=0.119,<1", "mcp>=1.30,<2", "uvicorn>=0.35", "sqlalchemy>=2.0,<2.1",

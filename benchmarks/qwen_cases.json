@@ -1,0 +1,92 @@
+[
+  {
+    "target": "python-matrix",
+    "query": "Python shared matrix rows",
+    "question": "A Python scoreboard needs four independent dictionaries. Updating player 0 must never add a key for another player. Pick the initializer.",
+    "options": [
+      "[dict() for player in range(4)]",
+      "list([{}] * 4)",
+      "([dict()] * 4).copy()"
+    ]
+  },
+  {
+    "target": "javascript-sort",
+    "query": "JavaScript numeric array sort",
+    "question": "The array temps contains finite signed temperatures. Return a new array from hottest to coldest without changing temps.",
+    "options": [
+      "temps.slice().sort((a,b) => b-a)",
+      "temps.sort((a,b) => b-a)",
+      "temps.slice().sort().reverse()"
+    ]
+  },
+  {
+    "target": "node-file-url",
+    "query": "Node.js URL pathname",
+    "question": "A trusted file URL for a local path includes an encoded percent sign and an encoded space. The utility must also work with Windows drive letters. Which Node expression yields a native path?",
+    "options": [
+      "fileURLToPath(inputURL)",
+      "decodeURIComponent(inputURL.pathname)",
+      "inputURL.pathname.replaceAll('%20',' ')"
+    ]
+  },
+  {
+    "target": "react-zero",
+    "query": "React conditional rendering",
+    "question": "In JSX the integer balance can be negative, zero or positive. Render a warning for negative values only, with no text or element otherwise.",
+    "options": [
+      "balance < 0 && <Warning/>",
+      "balance && balance < 0 && <Warning/>",
+      "balance < 0 ? <Warning/> : 0"
+    ]
+  },
+  {
+    "target": "postgres-null",
+    "query": "PostgreSQL nullable equality",
+    "question": "In PostgreSQL compare two nullable integer IDs. Pick a filter selecting all mismatches, including null versus zero but excluding two nulls.",
+    "options": [
+      "a IS DISTINCT FROM b",
+      "a != b",
+      "coalesce(a,0) != coalesce(b,0)"
+    ]
+  },
+  {
+    "target": "typescript-index",
+    "query": "TypeScript undefined dictionary",
+    "question": "A string dictionary may contain empty strings. With strict TypeScript and noUncheckedIndexedAccess, pick an expression of type string that keeps empty titles and provides a fallback for absent titles.",
+    "options": [
+      "titles[id] ?? 'Untitled'",
+      "titles[id] || 'Untitled'",
+      "titles[id] as string"
+    ]
+  },
+  {
+    "target": "git-index",
+    "query": "Git ignore tracked file",
+    "question": "An already tracked build report matches a new Git ignore rule. Its working copy and index match HEAD. Stage its removal from version control while leaving the local report intact.",
+    "options": [
+      "git rm --cached -- build.csv",
+      "git rm -- build.csv",
+      "git restore --staged -- build.csv"
+    ]
+  },
+  {
+    "target": "fastapi-order",
+    "query": "FastAPI 422 static route",
+    "question": "Two GET handlers have paths /books/{isbn} and /books/latest. The isbn argument is typed as int, without a path converter. Which registration allows both /books/latest and /books/12 to reach the intended handlers?",
+    "options": [
+      "Register /books/latest before /books/{isbn}.",
+      "Register /books/{isbn} first and rely on the int annotation.",
+      "Register only /books/{isbn} and handle the string latest inside the int handler."
+    ]
+  },
+  {
+    "target": "linux-crlf",
+    "query": "Linux bad interpreter CRLF",
+    "question": "A new executable setup script fails on Linux. The first line ends in bytes 73 68 0d 0a after /bin/. The file /bin/sh exists. Which action fixes the interpreter path while keeping the same interpreter?",
+    "options": [
+      "Remove the carriage return before each newline.",
+      "Add executable permission to the script again.",
+      "Replace /bin/sh with /bin/bash and retain all line endings."
+    ]
+  }
+]

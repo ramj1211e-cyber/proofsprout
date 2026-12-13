@@ -10,6 +10,7 @@ from sqlalchemy import (
     JSON,
     Boolean,
     Column,
+    ForeignKey,
     Integer,
     String,
     UniqueConstraint,
@@ -87,6 +88,15 @@ class Report(Base):
     detail = Column(String)
     decision = Column(String, default="pending", index=True)
     __table_args__ = (UniqueConstraint("entry", "revision", "actor", "kind"),)
+
+
+class Observation(Base):
+    __tablename__ = "observations"
+    report_id = Column(
+        String, ForeignKey("reports.id", ondelete="CASCADE"), primary_key=True
+    )
+    environment = Column(JSON, nullable=False)
+    attempt = Column(String, nullable=False)
 
 
 class Archive(Base):

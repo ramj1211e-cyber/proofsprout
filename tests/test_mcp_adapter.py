@@ -17,6 +17,8 @@ async def test_mcp_contract():
         "get_evidence",
         "get_network_statistics",
         "get_brief",
+        "diagnose",
+        "get_learning_signals",
         "get_failed_attempts",
         "get_alternatives",
         "get_related_knowledge",
@@ -90,3 +92,37 @@ def test_plugin_files():
     )
     for p in (root / "integrations").glob("*.json"):
         json.loads(p.read_text())
+
+
+@pytest.mark.asyncio
+async def test_one_tool_for_small_models():
+    tools = await adapter.lite.list_tools()
+    assert [t.name for t in tools] == ["diagnose"] and tools[0].annotations.readOnlyHint
+    assert all(t.annotations.readOnlyHint for t in await adapter.reader.list_tools())
+
+
+@pytest.mark.asyncio
+async def test_lite_never_returns_unconfirmed_fixes(monkeypatch):
+    async def api(*args, **kwargs):
+        return {
+            "state": "conflict",
+            "items": [
+                {
+                    "id": "a",
+                    "revision": 1,
+                    "solution": "sensitive test value",
+                    "avoid": ["old"],
+                }
+            ],
+            "prompt": "",
+            "warnings": ["disagreement"],
+            "check": "compare",
+        }
+
+    monkeypatch.setattr(adapter, "_api", api)
+    result = await adapter.diagnose("Python matrix")
+    assert (
+        result.check == "compare"
+        and result.prompt == ""
+        and "sensitive" not in result.model_dump_json()
+    )

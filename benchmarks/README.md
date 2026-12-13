@@ -1,5 +1,7 @@
 # Evaluation protocol
 
+See the [Qwen paired trial](qwen_transfer.md) for a separate offline model experiment, frozen references, results and limitations.
+
 Use Python 3.12+ from the repository root. Start a **local, disposable** instance with only the original seed records and no other traffic. Ensure that the seed file hash matches the import. The harness hashes the local file, not database state. Log the commit, machine, storage backend, cache state, request limits and any model version alongside each result. Both runners accept loopback HTTP only and disable proxies and redirects.
 
 ## Retrieval and load

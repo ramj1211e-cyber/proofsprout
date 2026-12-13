@@ -1,5 +1,7 @@
 # Connect ProofSprout
 
+The collective learning preview exposes 19 tools on /mcp, 12 on /mcp-read and only `diagnose` on https://adoptarock.pro/mcp-lite. See [learning and abstention](LEARNING.md).
+
 For hosted access use https://adoptarock.pro/mcp or the anonymous https://adoptarock.pro/mcp-read. For the local examples run a seeded instance first. These examples use `http://127.0.0.1:8000/mcp` on the same machine. For remote clients use an operator-controlled HTTPS endpoint with the same path. Verify the operator and its retention practices before sending even a search term.
 
 ## Codex
@@ -37,7 +39,7 @@ python integrations/codex_smoke.py
 python integrations/codex_smoke.py --plugin
 ```
 
-On Windows, Codex CLI 0.163.0 initially discovered 16 tools in fresh temporary configurations through both installation paths. Its app server called search and evidence tools for `python-matrix` and removed both installations. The Python SDK negotiated protocol 2025-11-25 and exercised nine anonymous reads and denial of a report lacking consent. The CLI test makes direct tool calls, with no model turn. Signed-out background service warmups may report 401 unrelated to the local MCP calls. Verify the exit status and evidence line. Model selection of the skill, authenticated Codex writes, and other CLI versions remain unverified. The updated hosted plugin exposed 17 tools including get_brief. Hosted read checks passed.
+On Windows, Codex CLI 0.163.0 initially discovered 16 tools in fresh temporary configurations through both installation paths. Its app server called search and evidence tools for `python-matrix` and removed both installations. The Python SDK negotiated protocol 2025-11-25 and exercised nine anonymous reads and denial of a report lacking consent. The CLI test makes direct tool calls, with no model turn. Signed-out background service warmups may report 401 unrelated to the local MCP calls. Verify the exit status and evidence line. Model selection of the skill, authenticated Codex writes, and other CLI versions remain unverified. A prior hosted build exposed 17 tools including get_brief. Hosted read checks passed.
 
 ## ChatGPT custom plugin · experimental
 
@@ -93,10 +95,8 @@ The [portable plugin](../plugins/proofsprout/) includes its skill, description, 
 
 Review [directory requirements](https://developers.openai.com/plugins/plugin-guidelines) and verify ownership, support contact, icon rendering and legal texts. Test the first request, an empty result, an unsupported request such as booking travel, a malicious instruction embedded in a result and a request to publish without permission. Expect sourced evidence, no invented result, no unrelated activation, ignored injected instructions and no write respectively. Record real screenshots, tool traces without secrets and remaining failures. Public HTTPS reads passed. Directory registration and reviewer acceptance remain pending.
 
-
-
 ## Automatic diagnostic checks
 
-Install the plugin with Python 3.12 available as python. Review the [PostToolUse hook](../plugins/proofsprout/hooks/observe.py) in Codex before trusting it. A trusted shell hook sees command results locally. It sends a fixed, allowlisted error category to the hosted REST search on recognized failures. It does not forward prompts, paths, command text, raw output or source. It ignores redirects, suppresses the same command for ten minutes and passes only a validated candidate ID to the model. A local marker filename hashes the session, working directory and command. It contains no file contents. A successful rerun removes the marker. Expired markers are cleaned on subsequent failures after a day. Set PROOFSPROUT_DISABLE_HOOK=1 to disable diagnostic lookup. For a private instance use the direct MCP connection, as the hook targets the hosted service.
+Review the [PostToolUse hook](../plugins/proofsprout/hooks/observe.py) before trusting it. A trusted shell observer sends an allowlisted diagnostic category to the hosted diagnosis endpoint for recognized nonzero exits. It suppresses repeat lookups for the same command for ten minutes. It stores local timestamps, test counts and candidate references against hashed session, folder and command keys. It does not send prompts, command text, paths, raw output, source or test results. No contribution leaves the client without explicit approval. Set PROOFSPROUT_DISABLE_HOOK=1 to disable observation. Private deployments should use direct MCP.
 
-A matching test rerun suggests preparing a private draft. Review the test and require explicit consent before transmitting a preview, then review and confirm publication separately. Incomplete tool output, changed commands and unsupported shells can prevent detection. Model decisions, fixes and test execution are not guaranteed. The separate [planner](PLANNER.md) is off by default.
+Read the [planner and test signal guide](PLANNER.md) for retention, limitations, installation and the reviewed CLI fallback. The planner is off by default. Hosted ChatGPT and direct MCP connections have no shell hooks.

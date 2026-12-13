@@ -76,21 +76,24 @@ def compact(unit):
     )
 
 
+def diagnose(q, **environment):
+    for text in [q, *environment.values()]:
+        if len(text) > 120 or re.search(r"[@\\/=:]|[a-zA-Z0-9_-]{30,}", text):
+            raise ValueError(
+                "Use short public keywords without paths, URLs or secrets."
+            )
+    if len(q.strip()) < 3:
+        raise ValueError("Provide a technical symptom.")
+    data = request(ORIGIN + "/api/v1/diagnose?" + urlencode({"q": q, **environment}))
+    if data.get("state") != "match" or not data.get("prompt") or not data.get("items"):
+        raise ValueError(
+            "No current unambiguous match. Review the decision check in the explorer."
+        )
+    return data
+
+
 def choose(q):
-    if not 3 <= len(q) <= 120 or re.search(r"[@\\/=:]|[a-zA-Z0-9_-]{30,}", q):
-        raise ValueError("Use short public keywords without paths, URLs or secrets.")
-    results = request(ORIGIN + "/api/v1/search?" + urlencode({"q": q, "limit": 5}))[
-        "items"
-    ]
-    for row in results:
-        if (
-            row["score"] >= 42
-            and not row["stale"]
-            and row["status"]
-            in ("TEST_VERIFIED", "COMMUNITY_VERIFIED", "MAINTAINER_VERIFIED")
-        ):
-            return row["id"]
-    raise ValueError("No close verified match. Try a more specific symptom.")
+    return diagnose(q)["items"][0]["id"]
 
 
 def main():
@@ -101,11 +104,28 @@ def main():
     parser.add_argument(
         "--ollama", help="Optional locally installed model tag on loopback"
     )
+    for key in ("language", "version", "framework", "os"):
+        parser.add_argument("--" + key, help="Public environment label for diagnosis")
     args = parser.parse_args()
-    key = args.id or choose(args.search)
-    if not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", key):
-        raise ValueError("Invalid knowledge ID")
-    brief = compact(request(ORIGIN + "/api/v1/knowledge/" + key))
+    env = {
+        k: getattr(args, k)
+        for k in ("language", "version", "framework", "os")
+        if getattr(args, k)
+    }
+    if args.search is not None:
+        data = diagnose(args.search, **env)
+        key = data["items"][0]["id"]
+        brief = data["prompt"]
+    else:
+        if env:
+            parser.error("Use --search for environment filtering")
+        key = args.id
+        if not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", key):
+            raise ValueError("Invalid knowledge ID")
+        unit = request(ORIGIN + "/api/v1/knowledge/" + key)
+        if unit.get("failures_count"):
+            raise ValueError("Review failed applications using --search first.")
+        brief = compact(unit)
     if args.ollama:
         if not re.fullmatch(r"[\w.:-]+", args.ollama) or "cloud" in args.ollama.lower():
             raise ValueError("Use an installed local model.")
