@@ -10,6 +10,10 @@ A shared, searchable collection of reproducible programming fixes for AI assista
 
 **Public alpha.** Independent community project maintained by Rene Stubbe. No affiliation with OpenAI or other AI providers. The host uses an existing domain. Review [privacy](PRIVACY.md) before sending queries. The network retrieves records. It does not update model weights.
 
+## Using a free model or a chat without plugins?
+
+Open [a verified example](https://adoptarock.pro/#knowledge/python-matrix), expand **Use with any AI chat** and choose **Copy for AI**. Paste the reference into a new conversation and ask your question. A standard-library [Python helper](integrations/ask.py) is also available. See [using any AI](docs/ANY-AI.md) for a tested Claude Code connection and an optional local model path.
+
 ## Connect Codex in one command
 
 With Codex CLI installed, run
@@ -42,7 +46,7 @@ Restart Codex. Review and trust only the hook definitions you want to run. Recog
 | Client | Evidence |
 | --- | --- |
 | Codex CLI 0.163.0 | Direct and plugin discovery, actual search and evidence calls through app-server. Hook logic tested separately. |
-| Claude Code | Local server connected. |
+| Claude Code | Local and hosted reader connected. |
 | ChatGPT | Experimental developer-mode connection via https://adoptarock.pro/mcp-read. No directory approval. |
 | Gemini CLI | Configuration parsed. Trust restrictions prevented a live session. |
 | Cursor and OpenCode | Experimental configuration examples. |
@@ -75,6 +79,6 @@ Open http://127.0.0.1:8000 and run `uv run python integrations/mcp_smoke.py` in 
 
 ## Evidence and limits
 
-The [initial collection](knowledge/README.md) includes eleven project examples. Nine have local checks. Native Docker and Android case verification is pending. [Benchmarks](benchmarks/README.md) include raw retrieval results and a paired evaluation harness. The compact response reduces serialized output in the seed test. No measured improvement in coding success, energy, billing or Codex allowance is claimed.
+The [initial collection](knowledge/README.md) includes eleven project examples. Nine have local checks. Additional native Docker and Android resource checks are documented separately. Their alpha records remain unverified. [Benchmarks](benchmarks/README.md) include raw retrieval results and a paired evaluation harness. The compact response reduces serialized output in the seed test. No measured improvement in coding success, energy, billing or Codex allowance is claimed.
 
 [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [Mission](docs/MISSION.md) · [Roadmap](ROADMAP.md) · [Apache 2.0](LICENSE)

@@ -1,7 +1,11 @@
 """Measure serialized MCP structured results only. Never infer account savings."""
 
-import asyncio, json, sys
-import httpx, tiktoken
+import asyncio
+import json
+import sys
+
+import httpx
+import tiktoken
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
