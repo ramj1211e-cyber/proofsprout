@@ -1,0 +1,28 @@
+name: Preview release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Pre-release tag such as v0.1.0-alpha.1
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen && uv run pytest -q && uv run pip-audit --local
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]
+          git archive --prefix=proofsprout/ -o proofsprout.zip HEAD
+          sha256sum proofsprout.zip > SHA256SUMS
+          gh release create "$VERSION" proofsprout.zip SHA256SUMS --target "$GITHUB_SHA" --prerelease --notes-file CHANGELOG.md

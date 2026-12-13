@@ -1,0 +1,21 @@
+name: Check
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - run: uv run pytest -q
+      - run: uv run pip-audit --local
+      - run: python infrastructure/configure.py
+      - run: docker compose up --build --wait --wait-timeout 120
+      - run: uv run python integrations/mcp_smoke.py
+      - run: docker compose down -v
+        if: always()
