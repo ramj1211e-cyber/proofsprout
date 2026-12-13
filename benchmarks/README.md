@@ -30,3 +30,15 @@ No model outcome is claimed without a real run.
 Run `uv run --with tiktoken python benchmarks/context_size.py https://adoptarock.pro/mcp-read`. The eleven revision-one responses in [context.json](context.json) total 2,138 tokens for get_brief and 4,253 for get_knowledge with o200k_base and compact UTF-8 JSON. This counts only structuredContent. The brief omits fields and may require follow-up. It excludes tool definitions, duplicated text, hooks, reasoning, agent work and retries. No Codex billing or quota conclusion follows.
 
 [Local retrieval sample](local.json) used Windows, SQLite, one Uvicorn process, four clients and 55 requests. The cases target the initial corpus and are intentionally in-distribution. Cache state was uncontrolled. They measure retrieval plumbing, not generalization. No paid model comparison has been performed.
+
+## Where a small model still failed
+
+On 13 December 2026 a local Qwen2.5-0.5B-Instruct was given the same Python aliasing question under three conditions. See [the prompts and driver](small_model.py), [the source record](python-matrix.json) and [the raw model responses](small-model-results.txt). Use a local model snapshot and run from the project root with Python 3.12, torch 2.15.0 and transformers 4.57.6 installed in a separate environment.
+
+```sh
+python -m benchmarks.small_model Qwen/Qwen2.5-0.5B-Instruct benchmarks/python-matrix.json
+```
+
+The test used four CPU threads, greedy decoding and at most 175 generated tokens. Some default sampling parameters were ignored. The baseline described incorrect dimensions. With the compact reference the model repeated the assignment instead of fixing initialization. A third, exploratory prompt supplied the corrected line directly. The model reproduced the line inside a string, gave an incorrect explanation and produced an unusable test. None delivered a complete fix with a sound check within the budget. The exploratory prompt was designed after observing the first failures. It changes wording as well as content.
+
+This is a single in-corpus diagnostic. It does not estimate an improvement rate. Never execute model output as a benchmark oracle. Compare against an independently authored regression such as tests/test_seed.py::test_matrix.

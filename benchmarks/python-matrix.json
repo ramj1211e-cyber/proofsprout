@@ -1,0 +1,48 @@
+{
+  "title": "Stop Python matrix edits from changing every row",
+  "problem": "Assigning a single cell in a nested list changes the same column in every row.",
+  "cause": "Repeating an outer list repeats references to one mutable row.",
+  "solution": "Allocate each row inside a comprehension.",
+  "test": "Compare [[0]*2]*3 with the comprehension. Set grid[0][1] = 4.",
+  "expected": "Only the comprehension leaves grid[2][1] equal to 0.",
+  "source": "ProofSprout original seed \u2022 tests/test_seed.py::test_matrix",
+  "license": "Apache-2.0",
+  "language": "Python",
+  "framework": "",
+  "os": "",
+  "version": "3.12.12",
+  "category": "Data structures",
+  "signature": "shared list references",
+  "code": "grid = [[0] * 2 for _ in range(3)]",
+  "steps": [
+    "Allocate each row inside a comprehension.",
+    "Compare [[0]*2]*3 with the comprehension. Set grid[0][1] = 4."
+  ],
+  "dependencies": [],
+  "failures": [
+    "Copying only the outer list leaves the same row objects shared."
+  ],
+  "side_effects": [
+    "Use immutable cell defaults or allocate a fresh object per cell too."
+  ],
+  "okp": "1.0",
+  "id": "python-matrix",
+  "status": "TEST_VERIFIED",
+  "created_at": "2026-12-13T17:36:48.267032+00:00",
+  "updated_at": "2026-12-13T17:36:48.267057+00:00",
+  "revision": 1,
+  "successes": 0,
+  "failures_count": 0,
+  "stale": false,
+  "trust": 65,
+  "history": [
+    1
+  ],
+  "related": [],
+  "evidence": [
+    {
+      "kind": "test",
+      "detail": "Local regression passed on Windows \u2022 tests/test_seed.py::test_matrix \u2022 Python 3.12.12"
+    }
+  ]
+}
