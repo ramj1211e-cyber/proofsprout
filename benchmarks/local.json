@@ -1,0 +1,597 @@
+{
+  "utc": "2026-12-13T17:33:47.450669+00:00",
+  "workers": 4,
+  "seconds": 1.557418399999733,
+  "seed_sha256": "9abbd733bdf0a304d19199ffde984e29326fa8ab382250f3fbeec0f0189e2917",
+  "summary": {
+    "requests": 55,
+    "errors": 0,
+    "error_rate": 0.0,
+    "median_ms": 103.643,
+    "p95_ms": 138.143,
+    "hit_at_5": 1,
+    "mrr_at_5": 1.0
+  },
+  "raw": [
+    {
+      "query": "matrix rows Python",
+      "target": "python-matrix",
+      "status": 200,
+      "ids": [
+        "python-matrix",
+        "postgres-null",
+        "fastapi-order"
+      ],
+      "rank": 1,
+      "ms": 209.195
+    },
+    {
+      "query": "numeric sort JavaScript",
+      "target": "javascript-sort",
+      "status": 200,
+      "ids": [
+        "javascript-sort",
+        "node-file-url",
+        "react-zero",
+        "fastapi-order"
+      ],
+      "rank": 1,
+      "ms": 194.739
+    },
+    {
+      "query": "Node.js pathname",
+      "target": "node-file-url",
+      "status": 200,
+      "ids": [
+        "node-file-url"
+      ],
+      "rank": 1,
+      "ms": 136.502
+    },
+    {
+      "query": "React conditional rendering",
+      "target": "react-zero",
+      "status": 200,
+      "ids": [
+        "react-zero"
+      ],
+      "rank": 1,
+      "ms": 91.749
+    },
+    {
+      "query": "PostgreSQL null equality",
+      "target": "postgres-null",
+      "status": 200,
+      "ids": [
+        "postgres-null"
+      ],
+      "rank": 1,
+      "ms": 104.124
+    },
+    {
+      "query": "TypeScript undefined dictionary",
+      "target": "typescript-index",
+      "status": 200,
+      "ids": [
+        "typescript-index"
+      ],
+      "rank": 1,
+      "ms": 105.774
+    },
+    {
+      "query": "git ignore tracked",
+      "target": "git-index",
+      "status": 200,
+      "ids": [
+        "git-index"
+      ],
+      "rank": 1,
+      "ms": 104.533
+    },
+    {
+      "query": "FastAPI 422",
+      "target": "fastapi-order",
+      "status": 200,
+      "ids": [
+        "fastapi-order"
+      ],
+      "rank": 1,
+      "ms": 103.643
+    },
+    {
+      "query": "Linux bad interpreter",
+      "target": "linux-crlf",
+      "status": 200,
+      "ids": [
+        "linux-crlf",
+        "docker-context"
+      ],
+      "rank": 1,
+      "ms": 102.225
+    },
+    {
+      "query": "Docker COPY",
+      "target": "docker-context",
+      "status": 200,
+      "ids": [
+        "docker-context"
+      ],
+      "rank": 1,
+      "ms": 120.591
+    },
+    {
+      "query": "Android ampersand",
+      "target": "android-xml",
+      "status": 200,
+      "ids": [
+        "android-xml"
+      ],
+      "rank": 1,
+      "ms": 79.284
+    },
+    {
+      "query": "matrix rows Python",
+      "target": "python-matrix",
+      "status": 200,
+      "ids": [
+        "python-matrix",
+        "postgres-null",
+        "fastapi-order"
+      ],
+      "rank": 1,
+      "ms": 119.247
+    },
+    {
+      "query": "numeric sort JavaScript",
+      "target": "javascript-sort",
+      "status": 200,
+      "ids": [
+        "javascript-sort",
+        "node-file-url",
+        "react-zero",
+        "fastapi-order"
+      ],
+      "rank": 1,
+      "ms": 123.505
+    },
+    {
+      "query": "Node.js pathname",
+      "target": "node-file-url",
+      "status": 200,
+      "ids": [
+        "node-file-url"
+      ],
+      "rank": 1,
+      "ms": 99.735
+    },
+    {
+      "query": "React conditional rendering",
+      "target": "react-zero",
+      "status": 200,
+      "ids": [
+        "react-zero"
+      ],
+      "rank": 1,
+      "ms": 82.052
+    },
+    {
+      "query": "PostgreSQL null equality",
+      "target": "postgres-null",
+      "status": 200,
+      "ids": [
+        "postgres-null"
+      ],
+      "rank": 1,
+      "ms": 82.196
+    },
+    {
+      "query": "TypeScript undefined dictionary",
+      "target": "typescript-index",
+      "status": 200,
+      "ids": [
+        "typescript-index"
+      ],
+      "rank": 1,
+      "ms": 129.481
+    },
+    {
+      "query": "git ignore tracked",
+      "target": "git-index",
+      "status": 200,
+      "ids": [
+        "git-index"
+      ],
+      "rank": 1,
+      "ms": 105.816
+    },
+    {
+      "query": "FastAPI 422",
+      "target": "fastapi-order",
+      "status": 200,
+      "ids": [
+        "fastapi-order"
+      ],
+      "rank": 1,
+      "ms": 107.126
+    },
+    {
+      "query": "Linux bad interpreter",
+      "target": "linux-crlf",
+      "status": 200,
+      "ids": [
+        "linux-crlf",
+        "docker-context"
+      ],
+      "rank": 1,
+      "ms": 81.136
+    },
+    {
+      "query": "Docker COPY",
+      "target": "docker-context",
+      "status": 200,
+      "ids": [
+        "docker-context"
+      ],
+      "rank": 1,
+      "ms": 111.99
+    },
+    {
+      "query": "Android ampersand",
+      "target": "android-xml",
+      "status": 200,
+      "ids": [
+        "android-xml"
+      ],
+      "rank": 1,
+      "ms": 132.411
+    },
+    {
+      "query": "matrix rows Python",
+      "target": "python-matrix",
+      "status": 200,
+      "ids": [
+        "python-matrix",
+        "postgres-null",
+        "fastapi-order"
+      ],
+      "rank": 1,
+      "ms": 131.721
+    },
+    {
+      "query": "numeric sort JavaScript",
+      "target": "javascript-sort",
+      "status": 200,
+      "ids": [
+        "javascript-sort",
+        "node-file-url",
+        "react-zero",
+        "fastapi-order"
+      ],
+      "rank": 1,
+      "ms": 85.944
+    },
+    {
+      "query": "Node.js pathname",
+      "target": "node-file-url",
+      "status": 200,
+      "ids": [
+        "node-file-url"
+      ],
+      "rank": 1,
+      "ms": 135.121
+    },
+    {
+      "query": "React conditional rendering",
+      "target": "react-zero",
+      "status": 200,
+      "ids": [
+        "react-zero"
+      ],
+      "rank": 1,
+      "ms": 111.974
+    },
+    {
+      "query": "PostgreSQL null equality",
+      "target": "postgres-null",
+      "status": 200,
+      "ids": [
+        "postgres-null"
+      ],
+      "rank": 1,
+      "ms": 91.616
+    },
+    {
+      "query": "TypeScript undefined dictionary",
+      "target": "typescript-index",
+      "status": 200,
+      "ids": [
+        "typescript-index"
+      ],
+      "rank": 1,
+      "ms": 90.293
+    },
+    {
+      "query": "git ignore tracked",
+      "target": "git-index",
+      "status": 200,
+      "ids": [
+        "git-index"
+      ],
+      "rank": 1,
+      "ms": 83.869
+    },
+    {
+      "query": "FastAPI 422",
+      "target": "fastapi-order",
+      "status": 200,
+      "ids": [
+        "fastapi-order"
+      ],
+      "rank": 1,
+      "ms": 138.143
+    },
+    {
+      "query": "Linux bad interpreter",
+      "target": "linux-crlf",
+      "status": 200,
+      "ids": [
+        "linux-crlf",
+        "docker-context"
+      ],
+      "rank": 1,
+      "ms": 102.815
+    },
+    {
+      "query": "Docker COPY",
+      "target": "docker-context",
+      "status": 200,
+      "ids": [
+        "docker-context"
+      ],
+      "rank": 1,
+      "ms": 137.671
+    },
+    {
+      "query": "Android ampersand",
+      "target": "android-xml",
+      "status": 200,
+      "ids": [
+        "android-xml"
+      ],
+      "rank": 1,
+      "ms": 43.169
+    },
+    {
+      "query": "matrix rows Python",
+      "target": "python-matrix",
+      "status": 200,
+      "ids": [
+        "python-matrix",
+        "postgres-null",
+        "fastapi-order"
+      ],
+      "rank": 1,
+      "ms": 125.679
+    },
+    {
+      "query": "numeric sort JavaScript",
+      "target": "javascript-sort",
+      "status": 200,
+      "ids": [
+        "javascript-sort",
+        "node-file-url",
+        "react-zero",
+        "fastapi-order"
+      ],
+      "rank": 1,
+      "ms": 124.971
+    },
+    {
+      "query": "Node.js pathname",
+      "target": "node-file-url",
+      "status": 200,
+      "ids": [
+        "node-file-url"
+      ],
+      "rank": 1,
+      "ms": 68.766
+    },
+    {
+      "query": "React conditional rendering",
+      "target": "react-zero",
+      "status": 200,
+      "ids": [
+        "react-zero"
+      ],
+      "rank": 1,
+      "ms": 89.797
+    },
+    {
+      "query": "PostgreSQL null equality",
+      "target": "postgres-null",
+      "status": 200,
+      "ids": [
+        "postgres-null"
+      ],
+      "rank": 1,
+      "ms": 118.395
+    },
+    {
+      "query": "TypeScript undefined dictionary",
+      "target": "typescript-index",
+      "status": 200,
+      "ids": [
+        "typescript-index"
+      ],
+      "rank": 1,
+      "ms": 138.037
+    },
+    {
+      "query": "git ignore tracked",
+      "target": "git-index",
+      "status": 200,
+      "ids": [
+        "git-index"
+      ],
+      "rank": 1,
+      "ms": 75.273
+    },
+    {
+      "query": "FastAPI 422",
+      "target": "fastapi-order",
+      "status": 200,
+      "ids": [
+        "fastapi-order"
+      ],
+      "rank": 1,
+      "ms": 96.593
+    },
+    {
+      "query": "Linux bad interpreter",
+      "target": "linux-crlf",
+      "status": 200,
+      "ids": [
+        "linux-crlf",
+        "docker-context"
+      ],
+      "rank": 1,
+      "ms": 131.144
+    },
+    {
+      "query": "Docker COPY",
+      "target": "docker-context",
+      "status": 200,
+      "ids": [
+        "docker-context"
+      ],
+      "rank": 1,
+      "ms": 61.954
+    },
+    {
+      "query": "Android ampersand",
+      "target": "android-xml",
+      "status": 200,
+      "ids": [
+        "android-xml"
+      ],
+      "rank": 1,
+      "ms": 62.144
+    },
+    {
+      "query": "matrix rows Python",
+      "target": "python-matrix",
+      "status": 200,
+      "ids": [
+        "python-matrix",
+        "postgres-null",
+        "fastapi-order"
+      ],
+      "rank": 1,
+      "ms": 137.787
+    },
+    {
+      "query": "numeric sort JavaScript",
+      "target": "javascript-sort",
+      "status": 200,
+      "ids": [
+        "javascript-sort",
+        "node-file-url",
+        "react-zero",
+        "fastapi-order"
+      ],
+      "rank": 1,
+      "ms": 83.56
+    },
+    {
+      "query": "Node.js pathname",
+      "target": "node-file-url",
+      "status": 200,
+      "ids": [
+        "node-file-url"
+      ],
+      "rank": 1,
+      "ms": 115.276
+    },
+    {
+      "query": "React conditional rendering",
+      "target": "react-zero",
+      "status": 200,
+      "ids": [
+        "react-zero"
+      ],
+      "rank": 1,
+      "ms": 68.423
+    },
+    {
+      "query": "PostgreSQL null equality",
+      "target": "postgres-null",
+      "status": 200,
+      "ids": [
+        "postgres-null"
+      ],
+      "rank": 1,
+      "ms": 107.573
+    },
+    {
+      "query": "TypeScript undefined dictionary",
+      "target": "typescript-index",
+      "status": 200,
+      "ids": [
+        "typescript-index"
+      ],
+      "rank": 1,
+      "ms": 95.17
+    },
+    {
+      "query": "git ignore tracked",
+      "target": "git-index",
+      "status": 200,
+      "ids": [
+        "git-index"
+      ],
+      "rank": 1,
+      "ms": 94.29
+    },
+    {
+      "query": "FastAPI 422",
+      "target": "fastapi-order",
+      "status": 200,
+      "ids": [
+        "fastapi-order"
+      ],
+      "rank": 1,
+      "ms": 94.889
+    },
+    {
+      "query": "Linux bad interpreter",
+      "target": "linux-crlf",
+      "status": 200,
+      "ids": [
+        "linux-crlf",
+        "docker-context"
+      ],
+      "rank": 1,
+      "ms": 86.873
+    },
+    {
+      "query": "Docker COPY",
+      "target": "docker-context",
+      "status": 200,
+      "ids": [
+        "docker-context"
+      ],
+      "rank": 1,
+      "ms": 64.065
+    },
+    {
+      "query": "Android ampersand",
+      "target": "android-xml",
+      "status": 200,
+      "ids": [
+        "android-xml"
+      ],
+      "rank": 1,
+      "ms": 55.164
+    }
+  ]
+}

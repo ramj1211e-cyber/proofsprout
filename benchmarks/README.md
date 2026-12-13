@@ -1,0 +1,26 @@
+# Evaluation protocol
+
+Use Python 3.12+ from the repository root. Start a **local, disposable** instance with only the original seed records and no other traffic. Ensure that the seed file hash matches the import. The harness hashes the local file, not database state. Log the commit, machine, storage backend, cache state, request limits and any model version alongside each result. Both runners accept loopback HTTP only and disable proxies and redirects.
+
+## Retrieval and load
+
+```sh
+python benchmarks/load.py http://127.0.0.1:8000 --requests 55 --workers 4 --out benchmarks/local.json
+```
+
+Eleven fixed discovery queries rotate in order. A client starts another request as soon as its last one finishes. Each uses a fresh connection, with no warmup or retries. Report wall time, errors including HTTP 429, successful-request median and nearest-rank p95 latency, hit rate and mean reciprocal rank at five. Each query has one intended unit. Errors count as misses. Raw rows preserve result IDs, status, target and latency. This small, in-domain smoke test cannot establish production capacity, robustness to novel questions or relative performance of individual ranking methods.
+
+## Paired reasoning
+
+An optional local [Ollama generate endpoint](https://docs.ollama.com/api/generate) must already serve the exact model named by the operator. Example invocation after setting MODEL in a POSIX shell:
+
+```sh
+python benchmarks/paired.py http://127.0.0.1:8000 --model "$MODEL" --rounds 3 --out benchmarks/paired.json
+```
+
+Five authored transfer questions vary the necessary operation or input from the seed. Keep them out of the index and prompts used to write units. Queries are fixed topic hints. The treatment receives the first two retrieved solutions and snippets. The baseline receives an empty list. Both use identical shuffled options, temperature, token ceiling and seed within a pair. No answer key, tool access, prior transcript or correctness feedback is provided. Order is randomized deterministically. For an optional best-of-k study, set --attempts to 2 or 3 before collecting data. The harness stops each arm at its first correct answer. Never mix these results with single-attempt accuracy.
+
+Exact answer matching scores technical correctness on a forced choice with one correct option. Unparseable output fails the attempt. Transport failures count against accuracy and are counted separately. Durations include retrieval and inference. Token totals are null if unavailable. The cited count records self-reported use of a retrieved target, not proven causality. Review raw outputs before sharing. The harness does not execute generated code or submit feedback. Compare pairs and inspect discordant outcomes individually. Repeated rounds do not add independent questions. These public tasks cannot rule out model pretraining contamination, and their topics were chosen with knowledge of the corpus. Use a separately authored, private holdout before drawing general conclusions about coding tasks.
+
+No model outcome is claimed without a real run.
+

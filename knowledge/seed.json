@@ -1,0 +1,344 @@
+[
+  {
+    "id": "python-matrix",
+    "language": "Python",
+    "framework": "",
+    "version": "3.12.12",
+    "os": "",
+    "category": "Data structures",
+    "title": "Stop Python matrix edits from changing every row",
+    "problem": "Assigning a single cell in a nested list changes the same column in every row.",
+    "signature": "shared list references",
+    "cause": "Repeating an outer list repeats references to one mutable row.",
+    "solution": "Allocate each row inside a comprehension.",
+    "code": "grid = [[0] * 2 for _ in range(3)]",
+    "steps": [
+      "Allocate each row inside a comprehension.",
+      "Compare [[0]*2]*3 with the comprehension. Set grid[0][1] = 4."
+    ],
+    "failures": [
+      "Copying only the outer list leaves the same row objects shared."
+    ],
+    "side_effects": [
+      "Use immutable cell defaults or allocate a fresh object per cell too."
+    ],
+    "test": "Compare [[0]*2]*3 with the comprehension. Set grid[0][1] = 4.",
+    "expected": "Only the comprehension leaves grid[2][1] equal to 0.",
+    "source": "ProofSprout original seed • tests/test_seed.py::test_matrix",
+    "license": "Apache-2.0",
+    "dependencies": [],
+    "proof": "Local regression passed on Windows • tests/test_seed.py::test_matrix • Python 3.12.12"
+  },
+  {
+    "id": "javascript-sort",
+    "language": "JavaScript",
+    "framework": "",
+    "version": "26.2.0",
+    "os": "",
+    "category": "Ordering",
+    "title": "Sort JavaScript numbers without reordering the input",
+    "problem": "Array.sort() puts 12 before 3 and mutates the original array.",
+    "signature": "lexicographic numeric order",
+    "cause": "Default comparison converts elements to strings. Sorting also updates the array in place.",
+    "solution": "Clone the finite numeric array and supply a numeric comparator.",
+    "code": "const sorted = [...values].sort((a, b) => a - b)",
+    "steps": [
+      "Clone the finite numeric array and supply a numeric comparator.",
+      "Set values to [8,12,3]. Compare default sorting of a copy with the numeric comparator."
+    ],
+    "failures": [
+      "Cloning alone preserves the input but still sorts by string value."
+    ],
+    "side_effects": [
+      "The shallow copy costs additional memory. Validate NaN separately."
+    ],
+    "test": "Set values to [8,12,3]. Compare default sorting of a copy with the numeric comparator.",
+    "expected": "The copy sorts to [3,8,12] and values stays [8,12,3].",
+    "source": "ProofSprout original seed • knowledge/check.cjs",
+    "license": "Apache-2.0",
+    "dependencies": [
+      "Node.js"
+    ],
+    "proof": "Local regression passed on Windows • knowledge/check.cjs • JavaScript 26.2.0 Node.js"
+  },
+  {
+    "id": "node-file-url",
+    "language": "JavaScript",
+    "framework": "Node.js",
+    "version": "26.2.0",
+    "os": "",
+    "category": "Filesystem",
+    "title": "Decode file URLs safely into native Node.js paths",
+    "problem": "A filename with a space and a hash appears percent encoded when reading URL.pathname.",
+    "signature": "%20%23",
+    "cause": "URL paths encode reserved characters and can differ from native paths.",
+    "solution": "For a trusted file URL use the Node URL conversion functions in both directions.",
+    "code": "import { fileURLToPath, pathToFileURL } from 'node:url'\nconst file = fileURLToPath(pathToFileURL(absolutePath))",
+    "steps": [
+      "For a trusted file URL use the Node URL conversion functions in both directions.",
+      "Round-trip the absolute path of day #3.txt and compare with the raw pathname."
+    ],
+    "failures": [
+      "Replacing %20 misses %23 and platform-specific path rules."
+    ],
+    "side_effects": [
+      "Conversion does not authorize file access. Check the resulting path before use."
+    ],
+    "test": "Round-trip the absolute path of day #3.txt and compare with the raw pathname.",
+    "expected": "The pathname ends with day%20%233.txt. The converted path matches the input.",
+    "source": "ProofSprout original seed • knowledge/check.cjs",
+    "license": "Apache-2.0",
+    "dependencies": [
+      "Node.js"
+    ],
+    "proof": "Local regression passed on Windows • knowledge/check.cjs • Node.js 26.2.0 Node.js"
+  },
+  {
+    "id": "react-zero",
+    "language": "JavaScript",
+    "framework": "React",
+    "version": "19.3.1",
+    "os": "",
+    "category": "Rendering",
+    "title": "Prevent a stray zero in React conditional rendering",
+    "problem": "A list with zero items renders the character 0 where a badge should be hidden.",
+    "signature": "0 && element",
+    "cause": "JavaScript returns the left operand when falsy. React renders numbers as text.",
+    "solution": "Convert the count comparison to a boolean before the logical AND.",
+    "code": "{count > 0 && <b>New</b>}",
+    "steps": [
+      "Convert the count comparison to a boolean before the logical AND.",
+      "Render a paragraph containing count && <b/> and then count > 0 && <b/> with count 0. Repeat with count 1."
+    ],
+    "failures": [
+      "Wrapping count in parentheses still returns a number."
+    ],
+    "side_effects": [
+      "The comparison also hides negative counts."
+    ],
+    "test": "Render a paragraph containing count && <b/> and then count > 0 && <b/> with count 0. Repeat with count 1.",
+    "expected": "The fixed paragraph is empty at zero and contains a bold element at one.",
+    "source": "ProofSprout original seed • knowledge/check.cjs",
+    "license": "Apache-2.0",
+    "dependencies": [
+      "react-dom"
+    ],
+    "proof": "Local regression passed on Windows • knowledge/check.cjs • React 19.3.1 react-dom"
+  },
+  {
+    "id": "postgres-null",
+    "language": "SQL",
+    "framework": "PostgreSQL",
+    "version": "19.0",
+    "os": "",
+    "category": "SQL",
+    "title": "Compare nullable PostgreSQL values without losing null pairs",
+    "problem": "A predicate using equality excludes rows where both values are null.",
+    "signature": "NULL = NULL",
+    "cause": "Ordinary equality evaluates to unknown with a null operand. WHERE retains only true.",
+    "solution": "Use IS NOT DISTINCT FROM if two nulls should count as equal.",
+    "code": "SELECT NULL::int IS NOT DISTINCT FROM NULL::int;",
+    "steps": [
+      "Use IS NOT DISTINCT FROM if two nulls should count as equal.",
+      "Compare two null integers with = and IS NOT DISTINCT FROM. Compare 2 with NULL as a control."
+    ],
+    "failures": [
+      "COALESCE to zero incorrectly equates missing data with real zeros."
+    ],
+    "side_effects": [
+      "Only use this rule when missing values belong together. Joins can multiply matches."
+    ],
+    "test": "Compare two null integers with = and IS NOT DISTINCT FROM. Compare 2 with NULL as a control.",
+    "expected": "Ordinary equality returns null. Null-safe equality returns true for the pair and false for the control.",
+    "source": "ProofSprout original seed • knowledge/check.cjs",
+    "license": "Apache-2.0",
+    "dependencies": [
+      "PGlite 0.6.3"
+    ],
+    "proof": "Local regression passed on Windows • knowledge/check.cjs • PostgreSQL 19.0 PGlite 0.6.3"
+  },
+  {
+    "id": "typescript-index",
+    "language": "TypeScript",
+    "framework": "TypeScript",
+    "version": "7.0.2",
+    "os": "",
+    "category": "Type checking",
+    "title": "Narrow a missing dictionary key before formatting a price",
+    "problem": "With strict checking and noUncheckedIndexedAccess, a dictionary lookup may be undefined even with Record<string, number>.",
+    "signature": "possibly undefined",
+    "cause": "The index signature describes stored values but does not guarantee every key exists.",
+    "solution": "Save the lookup in a local variable and test for undefined explicitly.",
+    "code": "const value = prices[key]\nreturn value === undefined ? \"missing\" : value.toFixed(2)",
+    "steps": [
+      "Save the lookup in a local variable and test for undefined explicitly.",
+      "Compile knowledge/check.ts with strict and noUncheckedIndexedAccess. Run with Node.js 26."
+    ],
+    "failures": [
+      "A truthiness check treats a zero price as missing."
+    ],
+    "side_effects": [
+      "Decide whether missing values should raise a domain error instead."
+    ],
+    "test": "Compile knowledge/check.ts with strict and noUncheckedIndexedAccess. Run with Node.js 26.",
+    "expected": "The expected diagnostic on the unsafe call is consumed. The fixed branch distinguishes zero from a missing key.",
+    "source": "ProofSprout original seed • knowledge/check.ts",
+    "license": "Apache-2.0",
+    "dependencies": [
+      "Node.js 26.2.0"
+    ],
+    "proof": "Local regression passed on Windows • knowledge/check.ts • TypeScript 7.0.2 Node.js 26.2.0"
+  },
+  {
+    "id": "git-index",
+    "language": "Git",
+    "framework": "Git",
+    "version": "2.54.0",
+    "os": "",
+    "category": "Version control",
+    "title": "Keep generated output locally after adding a Git ignore rule",
+    "problem": "A file already present in the Git index still appears in git ls-files after a matching .gitignore entry.",
+    "signature": "tracked file ignored",
+    "cause": "Ignore rules affect untracked paths. Existing index entries remain tracked.",
+    "solution": "Review changes and back up the file. Add the rule and remove only the intended path from the index. Review the staged deletion before committing.",
+    "code": "git rm --cached -- demo.out",
+    "steps": [
+      "Review changes and back up the file. Add the rule and remove only the intended path from the index. Review the staged deletion before committing.",
+      "In a disposable repository stage demo.out, add *.out to .gitignore, then run the command."
+    ],
+    "failures": [
+      "Editing the ignore rule alone does not remove existing entries."
+    ],
+    "side_effects": [
+      "A committed deletion can remove other users’ copies on update. This does not erase history."
+    ],
+    "test": "In a disposable repository stage demo.out, add *.out to .gitignore, then run the command.",
+    "expected": "git ls-files -- demo.out is empty, git check-ignore matches and local content remains.",
+    "source": "ProofSprout original seed • tests/test_seed.py::test_git_index",
+    "license": "Apache-2.0",
+    "dependencies": [],
+    "proof": "Local regression passed on Windows • tests/test_seed.py::test_git_index • Git 2.54.0"
+  },
+  {
+    "id": "fastapi-order",
+    "language": "Python",
+    "framework": "FastAPI",
+    "version": "0.168.0",
+    "os": "",
+    "category": "Routing",
+    "title": "Resolve a FastAPI 422 on a static route shadowed by a parameter",
+    "problem": "GET /items/summary returns an integer validation error for item_id.",
+    "signature": "422 Unprocessable Entity",
+    "cause": "An earlier /items/{item_id} route matches summary before integer validation runs.",
+    "solution": "Register the literal path before the dynamic path, including router inclusion order.",
+    "code": "app.get(\"/items/summary\")(summary)\napp.get(\"/items/{item_id}\")(detail)",
+    "steps": [
+      "Register the literal path before the dynamic path, including router inclusion order.",
+      "Use TestClient with both registration orders and a detail handler typed item_id: int. Request summary and 8."
+    ],
+    "failures": [
+      "An int annotation alone validates after route selection."
+    ],
+    "side_effects": [
+      "Check for other overlapping routes when changing registration order."
+    ],
+    "test": "Use TestClient with both registration orders and a detail handler typed item_id: int. Request summary and 8.",
+    "expected": "Static-first gives 200 for summary. Dynamic-first gives 422. Both return 8 for the numeric path.",
+    "source": "ProofSprout original seed • tests/test_seed.py::test_fastapi_order",
+    "license": "Apache-2.0",
+    "dependencies": [
+      "httpx 0.29.0"
+    ],
+    "proof": "Local regression passed on Windows • tests/test_seed.py::test_fastapi_order • FastAPI 0.168.0 httpx 0.29.0"
+  },
+  {
+    "id": "linux-crlf",
+    "language": "Shell",
+    "framework": "Linux",
+    "version": "",
+    "os": "Linux",
+    "category": "Filesystem",
+    "title": "Repair a Linux shell script with CRLF on its interpreter line",
+    "problem": "Direct execution fails despite executable permissions and a working /bin/sh.",
+    "signature": "bad interpreter",
+    "cause": "A carriage return at the end of the shebang becomes part of the requested interpreter path.",
+    "solution": "Inspect line endings and convert the script to LF. Enforce LF for shell files in version control.",
+    "code": "sed -i 's/\\r$//' probe",
+    "steps": [
+      "Inspect line endings and convert the script to LF. Enforce LF for shell files in version control.",
+      "Run sh knowledge/check.sh on Linux with GNU sed and an executable temporary filesystem."
+    ],
+    "failures": [
+      "Changing execute permissions cannot correct the interpreter name."
+    ],
+    "side_effects": [
+      "GNU sed edits in place. Review a copy before changing tracked sources."
+    ],
+    "test": "Run sh knowledge/check.sh on Linux with GNU sed and an executable temporary filesystem.",
+    "expected": "Direct execution of the CRLF fixture fails. After normalization it prints ok.",
+    "source": "ProofSprout original seed • knowledge/check.sh",
+    "license": "Apache-2.0",
+    "dependencies": [
+      "GNU sed"
+    ],
+    "proof": "Local regression passed on Linux 6.18.33 WSL2 • knowledge/check.sh • Linux  GNU sed"
+  },
+  {
+    "id": "docker-context",
+    "language": "Dockerfile",
+    "framework": "Docker",
+    "version": "",
+    "os": "",
+    "category": "Build",
+    "title": "Restore a missing Docker COPY source excluded by .dockerignore",
+    "problem": "A Docker build cannot copy an existing README.md from the context root.",
+    "signature": "failed to calculate checksum",
+    "cause": "The build context excludes *.md before COPY runs.",
+    "solution": "In a disposable context allow only the required public file after the exclusion.",
+    "code": "*.md\n!README.md",
+    "steps": [
+      "In a disposable context allow only the required public file after the exclusion.",
+      "In a fresh directory create README.md, .dockerignore containing *.md and a Dockerfile with FROM scratch then COPY README.md /README.md. Run docker build . before and after adding the exception."
+    ],
+    "failures": [
+      "Reordering COPY instructions cannot restore excluded files."
+    ],
+    "side_effects": [
+      "Check file contents first. The exception includes the file in the build context."
+    ],
+    "test": "In a fresh directory create README.md, .dockerignore containing *.md and a Dockerfile with FROM scratch then COPY README.md /README.md. Run docker build . before and after adding the exception.",
+    "expected": "The first build cannot copy the file. The second can resolve it.",
+    "source": "ProofSprout original seed • https://docs.docker.com/build/concepts/context/",
+    "license": "Apache-2.0",
+    "dependencies": []
+  },
+  {
+    "id": "android-xml",
+    "language": "XML",
+    "framework": "Android",
+    "version": "",
+    "os": "",
+    "category": "Resources",
+    "title": "Escape ampersands in Android string resources",
+    "problem": "A strings.xml label containing Tea & Coffee breaks XML parsing.",
+    "signature": "not well-formed",
+    "cause": "A bare ampersand starts an incomplete XML entity reference.",
+    "solution": "Encode the literal ampersand in XML exactly once.",
+    "code": "<string name=\"title\">Tea &amp; Coffee</string>",
+    "steps": [
+      "Encode the literal ampersand in XML exactly once.",
+      "In a disposable Android app put the label inside res/values/strings.xml under resources. Run ./gradlew :app:processDebugResources with the bare and escaped label."
+    ],
+    "failures": [
+      "Changing the surrounding resource name leaves the malformed text intact."
+    ],
+    "side_effects": [
+      "Pre-escaped text passed through another XML encoder may display the entity literally."
+    ],
+    "test": "In a disposable Android app put the label inside res/values/strings.xml under resources. Run ./gradlew :app:processDebugResources with the bare and escaped label.",
+    "expected": "The escaped label parses and yields Tea & Coffee. The bare label fails XML parsing.",
+    "source": "ProofSprout original seed • https://developer.android.com/guide/topics/resources/string-resource",
+    "license": "Apache-2.0",
+    "dependencies": []
+  }
+]

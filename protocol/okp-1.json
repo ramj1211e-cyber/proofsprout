@@ -1,0 +1,295 @@
+{
+  "$defs": {
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "maxLength": 4000,
+          "title": "Kind",
+          "type": "string"
+        },
+        "detail": {
+          "maxLength": 4000,
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "detail"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Link": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "maxLength": 4000,
+          "title": "Relation",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 4000,
+          "pattern": "^[A-Za-z0-9_-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 4000,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation",
+        "id",
+        "title"
+      ],
+      "title": "Link",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "problem": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Problem",
+      "type": "string"
+    },
+    "cause": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Cause",
+      "type": "string"
+    },
+    "solution": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Solution",
+      "type": "string"
+    },
+    "test": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Test",
+      "type": "string"
+    },
+    "expected": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Expected",
+      "type": "string"
+    },
+    "source": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    },
+    "license": {
+      "enum": [
+        "Apache-2.0",
+        "MIT",
+        "CC0-1.0"
+      ],
+      "title": "License",
+      "type": "string"
+    },
+    "language": {
+      "default": "",
+      "maxLength": 4000,
+      "title": "Language",
+      "type": "string"
+    },
+    "framework": {
+      "default": "",
+      "maxLength": 4000,
+      "title": "Framework",
+      "type": "string"
+    },
+    "os": {
+      "default": "",
+      "maxLength": 4000,
+      "title": "Os",
+      "type": "string"
+    },
+    "version": {
+      "default": "",
+      "maxLength": 4000,
+      "title": "Version",
+      "type": "string"
+    },
+    "category": {
+      "default": "",
+      "maxLength": 4000,
+      "title": "Category",
+      "type": "string"
+    },
+    "signature": {
+      "default": "",
+      "maxLength": 4000,
+      "title": "Signature",
+      "type": "string"
+    },
+    "code": {
+      "default": "",
+      "maxLength": 4000,
+      "title": "Code",
+      "type": "string"
+    },
+    "steps": {
+      "default": [],
+      "items": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Steps",
+      "type": "array"
+    },
+    "dependencies": {
+      "default": [],
+      "items": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "failures": {
+      "default": [],
+      "items": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Failures",
+      "type": "array"
+    },
+    "side_effects": {
+      "default": [],
+      "items": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Side Effects",
+      "type": "array"
+    },
+    "okp": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Okp",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 4000,
+      "pattern": "^[A-Za-z0-9_-]{1,80}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "UNVERIFIED",
+        "TEST_VERIFIED",
+        "COMMUNITY_VERIFIED",
+        "MAINTAINER_VERIFIED",
+        "DISPUTED",
+        "DEPRECATED",
+        "REJECTED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "created_at": {
+      "maxLength": 4000,
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_at": {
+      "maxLength": 4000,
+      "title": "Updated At",
+      "type": "string"
+    },
+    "revision": {
+      "title": "Revision",
+      "type": "integer"
+    },
+    "successes": {
+      "title": "Successes",
+      "type": "integer"
+    },
+    "failures_count": {
+      "title": "Failures Count",
+      "type": "integer"
+    },
+    "stale": {
+      "title": "Stale",
+      "type": "boolean"
+    },
+    "trust": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Trust",
+      "type": "integer"
+    },
+    "history": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "History",
+      "type": "array"
+    },
+    "related": {
+      "items": {
+        "$ref": "#/$defs/Link"
+      },
+      "title": "Related",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    }
+  },
+  "required": [
+    "title",
+    "problem",
+    "cause",
+    "solution",
+    "test",
+    "expected",
+    "source",
+    "license",
+    "id",
+    "status",
+    "created_at",
+    "updated_at",
+    "revision",
+    "successes",
+    "failures_count",
+    "stale",
+    "trust",
+    "history",
+    "related",
+    "evidence"
+  ],
+  "title": "Record",
+  "type": "object"
+}
