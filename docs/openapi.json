@@ -1,0 +1,1094 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ProofSprout",
+    "version": "0.1.0-alpha.1"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Home",
+        "operationId": "home__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stats": {
+      "get": {
+        "summary": "Stats",
+        "operationId": "stats_api_v1_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/search": {
+      "get": {
+        "summary": "Search",
+        "operationId": "search_api_v1_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Language"
+            }
+          },
+          {
+            "name": "framework",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Framework"
+            }
+          },
+          {
+            "name": "os",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Os"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Version"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Category"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Status"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/knowledge/{id}": {
+      "get": {
+        "summary": "Knowledge",
+        "operationId": "knowledge_api_v1_knowledge__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,80}$",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Revision"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Record"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/preview": {
+      "post": {
+        "summary": "Preview",
+        "operationId": "preview_api_v1_preview_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Unit"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/submit": {
+      "post": {
+        "summary": "Submit",
+        "operationId": "submit_api_v1_submit_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Submission"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/feedback": {
+      "post": {
+        "summary": "Feedback",
+        "operationId": "feedback_api_v1_feedback_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Feedback"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin": {
+      "get": {
+        "summary": "Dashboard",
+        "operationId": "dashboard_api_v1_admin_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Manage",
+        "operationId": "manage_api_v1_admin_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Command": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "publish",
+              "verify",
+              "reject",
+              "dispute",
+              "deprecate",
+              "delete",
+              "resolve",
+              "create_user",
+              "role",
+              "limit",
+              "merge",
+              "alternative",
+              "approve",
+              "revise"
+            ],
+            "title": "Action"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 4000,
+            "pattern": "^[A-Za-z0-9_-]{1,80}$",
+            "title": "Id"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Value",
+            "default": ""
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Unit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action",
+          "id"
+        ],
+        "title": "Command"
+      },
+      "Evidence": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Kind"
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Detail"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "detail"
+        ],
+        "title": "Evidence"
+      },
+      "Feedback": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 4000,
+            "pattern": "^[A-Za-z0-9_-]{1,80}$",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "success",
+              "failure",
+              "outdated",
+              "security",
+              "verification"
+            ],
+            "title": "Kind"
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Detail"
+          },
+          "consent": {
+            "type": "boolean",
+            "const": true,
+            "title": "Consent"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "detail",
+          "consent"
+        ],
+        "title": "Feedback"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Link": {
+        "properties": {
+          "relation": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Relation"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 4000,
+            "pattern": "^[A-Za-z0-9_-]{1,80}$",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Title"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "relation",
+          "id",
+          "title"
+        ],
+        "title": "Link"
+      },
+      "Record": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "problem": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Problem"
+          },
+          "cause": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Cause"
+          },
+          "solution": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Solution"
+          },
+          "test": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Test"
+          },
+          "expected": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Expected"
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "license": {
+            "type": "string",
+            "enum": [
+              "Apache-2.0",
+              "MIT",
+              "CC0-1.0"
+            ],
+            "title": "License"
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Language",
+            "default": ""
+          },
+          "framework": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Framework",
+            "default": ""
+          },
+          "os": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Os",
+            "default": ""
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Version",
+            "default": ""
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Category",
+            "default": ""
+          },
+          "signature": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Signature",
+            "default": ""
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Code",
+            "default": ""
+          },
+          "steps": {
+            "items": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Steps",
+            "default": []
+          },
+          "dependencies": {
+            "items": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Dependencies",
+            "default": []
+          },
+          "failures": {
+            "items": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Failures",
+            "default": []
+          },
+          "side_effects": {
+            "items": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Side Effects",
+            "default": []
+          },
+          "okp": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Okp",
+            "default": "1.0"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 4000,
+            "pattern": "^[A-Za-z0-9_-]{1,80}$",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "UNVERIFIED",
+              "TEST_VERIFIED",
+              "COMMUNITY_VERIFIED",
+              "MAINTAINER_VERIFIED",
+              "DISPUTED",
+              "DEPRECATED",
+              "REJECTED"
+            ],
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Updated At"
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "successes": {
+            "type": "integer",
+            "title": "Successes"
+          },
+          "failures_count": {
+            "type": "integer",
+            "title": "Failures Count"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          },
+          "trust": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Trust"
+          },
+          "history": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "History"
+          },
+          "related": {
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "type": "array",
+            "title": "Related"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array",
+            "title": "Evidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "problem",
+          "cause",
+          "solution",
+          "test",
+          "expected",
+          "source",
+          "license",
+          "id",
+          "status",
+          "created_at",
+          "updated_at",
+          "revision",
+          "successes",
+          "failures_count",
+          "stale",
+          "trust",
+          "history",
+          "related",
+          "evidence"
+        ],
+        "title": "Record"
+      },
+      "Submission": {
+        "properties": {
+          "unit": {
+            "$ref": "#/components/schemas/Unit"
+          },
+          "digest": {
+            "type": "string",
+            "maxLength": 4000,
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Digest"
+          },
+          "consent": {
+            "type": "boolean",
+            "const": true,
+            "title": "Consent"
+          },
+          "rights": {
+            "type": "boolean",
+            "const": true,
+            "title": "Rights"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "unit",
+          "digest",
+          "consent",
+          "rights"
+        ],
+        "title": "Submission"
+      },
+      "Unit": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "problem": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Problem"
+          },
+          "cause": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Cause"
+          },
+          "solution": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Solution"
+          },
+          "test": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Test"
+          },
+          "expected": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Expected"
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "license": {
+            "type": "string",
+            "enum": [
+              "Apache-2.0",
+              "MIT",
+              "CC0-1.0"
+            ],
+            "title": "License"
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Language",
+            "default": ""
+          },
+          "framework": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Framework",
+            "default": ""
+          },
+          "os": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Os",
+            "default": ""
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Version",
+            "default": ""
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Category",
+            "default": ""
+          },
+          "signature": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Signature",
+            "default": ""
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Code",
+            "default": ""
+          },
+          "steps": {
+            "items": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Steps",
+            "default": []
+          },
+          "dependencies": {
+            "items": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Dependencies",
+            "default": []
+          },
+          "failures": {
+            "items": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Failures",
+            "default": []
+          },
+          "side_effects": {
+            "items": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Side Effects",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "problem",
+          "cause",
+          "solution",
+          "test",
+          "expected",
+          "source",
+          "license"
+        ],
+        "title": "Unit"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

@@ -16,6 +16,7 @@ async def test_mcp_contract():
         "get_knowledge",
         "get_evidence",
         "get_network_statistics",
+        "get_brief",
         "get_failed_attempts",
         "get_alternatives",
         "get_related_knowledge",

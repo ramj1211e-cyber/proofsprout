@@ -15,7 +15,7 @@ from sqlalchemy.exc import IntegrityError
 from . import service as svc
 from .db import Account, Archive, Edge, Entry, Event, Report, digest, initialize, now
 from .mcp_server import app as transport
-from .mcp_server import mcp
+from .mcp_server import mcp, read_app, reader
 from .privacy import safe
 from .protocol import Command, Feedback, Identifier, Record, Submission, Unit
 from .service import (
@@ -33,11 +33,11 @@ from .service import (
 @asynccontextmanager
 async def lifespan(app):
     initialize()
-    async with mcp.session_manager.run():
+    async with mcp.session_manager.run(), reader.session_manager.run():
         yield
 
 
-app = FastAPI(title="ProofSprout", version="0.1.0-dev", lifespan=lifespan)
+app = FastAPI(title="ProofSprout", version="0.1.0-alpha.1", lifespan=lifespan)
 api = "/api/v1"
 
 
@@ -58,7 +58,12 @@ async def conflict(request, exc):
 async def guard(request: Request, call_next):
     path = request.url.path
     if path.startswith(("/api/", "/mcp")):
-        if not svc.allow(request.client.host if request.client else "unknown"):
+        address = request.client.host if request.client else "unknown"
+        if os.getenv("TRUST_EDGE") == "1":
+            address = request.headers.get("x-proofsprout-ip", address)
+        if not (
+            address == "127.0.0.1" and os.getenv("TRUST_EDGE") == "1"
+        ) and not svc.allow(address):
             metrics["limited"] += 1
             return JSONResponse(
                 {"detail": "Retry next minute"}, 429, headers={"Retry-After": "60"}
@@ -77,6 +82,8 @@ async def guard(request: Request, call_next):
             "http://127.0.0.1:8000",
         }:
             return JSONResponse({"detail": "Invalid origin"}, 403)
+    if path == "/mcp-read":
+        request.scope["path"] = "/mcp-read/"
     if path == "/mcp":
         request.scope["path"] = "/mcp/"
     try:
@@ -376,5 +383,6 @@ def manage(c: Command, a=Depends(moderator), db=Depends(session)):
     return result
 
 
+app.mount("/mcp-read", read_app)
 app.mount("/site", StaticFiles(directory="site"))
 app.mount("/mcp", transport)

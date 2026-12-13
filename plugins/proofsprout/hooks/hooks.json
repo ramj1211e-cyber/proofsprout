@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"${PLUGIN_ROOT}/hooks/observe.py\"",
+            "timeout": 6,
+            "statusMessage": "Checking for a reusable, verified fix"
+          }
+        ]
+      }
+    ]
+  }
+}

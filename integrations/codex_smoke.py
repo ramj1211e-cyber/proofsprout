@@ -16,8 +16,12 @@ def run(url: str, plugin: bool):
     if not cli:
         raise RuntimeError("Codex CLI required")
 
-    if url != "https://adoptarock.pro/mcp" and not re.fullmatch(r"https?://(?:localhost|127\.0\.0\.1):[0-9]{1,5}/mcp", url):
-        raise ValueError("Use the public ProofSprout or a local loopback /mcp endpoint without credentials")
+    if url != "https://adoptarock.pro/mcp" and not re.fullmatch(
+        r"https?://(?:localhost|127\.0\.0\.1):[0-9]{1,5}/mcp", url
+    ):
+        raise ValueError(
+            "Use the public ProofSprout or a local loopback /mcp endpoint without credentials"
+        )
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as home:
         env = {
             **os.environ,
@@ -140,4 +144,3 @@ if __name__ == "__main__":
     )
     options = parser.parse_args()
     run(options.url, options.plugin)
-

@@ -40,6 +40,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://sprout:${APP_PASSWORD}@db/proofsprout
       ADMIN_TOKEN: ${ADMIN_TOKEN:?generate .env}
+      TRUST_EDGE: ${TRUST_EDGE:-0}
       RATE_LIMIT: ${RATE_LIMIT:-180}
       PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:8000}
     healthcheck:

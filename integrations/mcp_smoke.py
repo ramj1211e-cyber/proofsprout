@@ -31,7 +31,7 @@ async def run(url):
         key = hits["items"][0]["id"]
         for name in (
             "get_knowledge",
-            "get_solution",
+            "get_solution", "get_brief",
             "get_evidence",
             "get_failed_attempts",
             "get_related_knowledge",

@@ -595,6 +595,7 @@ const docs = {
     "Install ProofSprout",
     "Connect an MCP client to the instance you are viewing. Keep the server running and reachable from the client.",
     `<h2>Codex CLI</h2><p>With a current Codex CLI installed, run this command in your terminal.</p>${block(codex)}
+ <h2>Automatic error lookup</h2><p>The optional Codex plugin checks recognized shell errors using fixed public search terms. It suggests a short summary for promising matches. Review the hook before enabling it. Contributions require separate approval.</p>${btn(repo + "/blob/main/docs/INTEGRATIONS.md", "Install the plugin")}
  <p>Check the configuration with <code>codex mcp get proofsprout</code>. Start a new session and ask Codex to call <code>search_knowledge</code> for Python. Remove the connection with <code>codex mcp remove proofsprout</code>.</p>
  <h2>Streamable HTTP</h2><p>Use this server URL in compatible clients.</p>${block(endpoint)}
  <p>Hosted clients require an accessible HTTPS instance. If the connection fails, <a href="#status">check service health</a>, confirm the URL ends in /mcp and restart the client. A local address works only on the host running the service.</p>
@@ -604,7 +605,7 @@ const docs = {
     "Integrations",
     "ProofSprout exposes MCP over Streamable HTTP. Client availability depends on your platform, plan and workspace settings.",
     `<h2>Codex</h2>${block(codex)}${btn("#install", "Connection guide")}
- <h2>ChatGPT · experimental</h2><p>Use an externally reachable HTTPS instance. In ChatGPT on the web, enable developer mode under Apps in Settings if available. Create an app named ProofSprout, enter its MCP URL and choose no authentication for public reads. Review the tool list, connect and select the app in a new chat. To remove it, disconnect the app in Settings.</p>
+ <h2>ChatGPT · experimental</h2><p>Use an externally reachable HTTPS instance. In ChatGPT on the web, enable developer mode under Apps in Settings if available. Create an app named ProofSprout, enter <code>${endpoint}-read</code> and choose no authentication for public reads. Review the tool list, connect and select the app in a new chat. To remove it, disconnect the app in Settings.</p>
  <h2>Claude Code, Cursor, OpenCode and Gemini CLI · experimental</h2><p>Use the server URL below when adding a remote MCP connection. Confirm your client supports Streamable HTTP. Remove the server entry from the client to disconnect.</p>
  ${block(endpoint)}<p>Verify any connection with <code>get_network_statistics</code>. Search using public terms only. For publication, use the authenticated <a href="#submit">preview form</a>. No integration implies vendor approval.</p>`,
   ],
