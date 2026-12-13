@@ -1,5 +1,5 @@
 FROM ghcr.io/astral-sh/uv:0.11.6 AS uv
-FROM python:3.12-slim-bookworm
+FROM python:3.15-slim-bookworm
 COPY --from=uv /uv /usr/local/bin/uv
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH="/srv/.venv/bin:$PATH"
 WORKDIR /srv
