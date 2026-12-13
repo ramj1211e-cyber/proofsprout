@@ -12,6 +12,17 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"${PLUGIN_ROOT}/hooks/planner.py\"",
+            "timeout": 3
+          }
+        ]
+      }
     ]
   }
 }

@@ -1,6 +1,6 @@
 # Connect ProofSprout
 
-Run a seeded instance first. These examples use `http://127.0.0.1:8000/mcp` on the same machine. For remote clients use an operator-controlled HTTPS endpoint with the same path. Verify the operator and its retention practices before sending even a search term.
+For hosted access use https://adoptarock.pro/mcp or the anonymous https://adoptarock.pro/mcp-read. For the local examples run a seeded instance first. These examples use `http://127.0.0.1:8000/mcp` on the same machine. For remote clients use an operator-controlled HTTPS endpoint with the same path. Verify the operator and its retention practices before sending even a search term.
 
 ## Codex
 
@@ -18,7 +18,7 @@ For contributor access first remove the anonymous connection. Arrange for your s
 
 ### Plugin with diagnostic skill
 
-Run from the root of a trusted checkout. Inspect [the skill](../plugins/proofsprout/skills/diagnose/SKILL.md) and [the target](../plugins/proofsprout/mcp.json) first. If using another instance, change that URL before installing in a private copy.
+The plugin connects to https://adoptarock.pro/mcp by default. Run from the root of a trusted checkout. Inspect [the skill](../plugins/proofsprout/skills/diagnose/SKILL.md) and [the target](../plugins/proofsprout/mcp.json) first. If using another instance, change that URL before installing in a private copy.
 
 ```sh
 codex plugin marketplace add .
@@ -37,11 +37,11 @@ python integrations/codex_smoke.py
 python integrations/codex_smoke.py --plugin
 ```
 
-On Windows, Codex CLI 0.163.0 discovered 16 tools in fresh temporary configurations through both installation paths. Its app server called search and evidence tools for `python-matrix` and removed both installations. The Python SDK negotiated protocol 2025-11-25 and exercised nine anonymous reads and denial of a report lacking consent. The CLI test makes direct tool calls, with no model turn. Signed-out background service warmups may report 401 unrelated to the local MCP calls. Verify the exit status and evidence line. Model selection of the skill, authenticated Codex writes, other CLI versions and public hosting remain unverified.
+On Windows, Codex CLI 0.163.0 initially discovered 16 tools in fresh temporary configurations through both installation paths. Its app server called search and evidence tools for `python-matrix` and removed both installations. The Python SDK negotiated protocol 2025-11-25 and exercised nine anonymous reads and denial of a report lacking consent. The CLI test makes direct tool calls, with no model turn. Signed-out background service warmups may report 401 unrelated to the local MCP calls. Verify the exit status and evidence line. Model selection of the skill, authenticated Codex writes, and other CLI versions remain unverified. The updated hosted plugin exposed 17 tools including get_brief. Hosted read checks passed.
 
 ## ChatGPT custom plugin · experimental
 
-Requires an account and workspace permitting custom MCP plugins. The desktop repository plugin above uses loopback. Hosted ChatGPT needs a reachable HTTPS service or supported Secure MCP Tunnel. For a read-only connector run the server with `MCP_READ_ONLY=1`, set `PUBLIC_URL` to its HTTPS origin and check it with the Python SDK smoke script, passing the full MCP URL as its first argument.
+Requires an account and workspace permitting custom MCP plugins. The desktop repository plugin defaults to the hosted service. For ChatGPT use https://adoptarock.pro/mcp-read. Hosted ChatGPT needs a reachable HTTPS service or supported Secure MCP Tunnel. For a read-only connector run the server with `MCP_READ_ONLY=1`, set `PUBLIC_URL` to its HTTPS origin and check it with the Python SDK smoke script, passing the full MCP URL as its first argument.
 
 1. Open [ChatGPT Plugins](https://chatgpt.com/plugins). Use the plus control and choose **Add custom MCP server**.
 2. Enter **ProofSprout** and the description “Find technical fixes and inspect reproduction evidence.”
@@ -91,5 +91,12 @@ For a real outcome, review the precise ID, environment and observed result befor
 
 The [portable plugin](../plugins/proofsprout/) includes its skill, description, starter, icon, manifest and MCP configuration. Both JSON files passed the Agent Plugins 1.0.0 schemas locally. For an OpenAI review package, run `python integrations/package_plugin.py --help` and supply the actual HTTPS endpoint, website, privacy policy and terms. The packager checks that anonymous tool discovery exposes only reads before creating a ZIP. It adds OpenAI's required per-server authentication declaration only to the review copy because the portable 1.0.0 MCP schema rejects server extensions. Validate with the destination dashboard. Fixed bearer credentials are unsuitable for public submission.
 
-Review [directory requirements](https://developers.openai.com/plugins/plugin-guidelines) and verify ownership, support contact, icon rendering and legal texts. Test the first request, an empty result, an unsupported request such as booking travel, a malicious instruction embedded in a result and a request to publish without permission. Expect sourced evidence, no invented result, no unrelated activation, ignored injected instructions and no write respectively. Record real screenshots, tool traces without secrets and remaining failures. Public HTTPS testing, live review artifacts and directory registration remain pending.
+Review [directory requirements](https://developers.openai.com/plugins/plugin-guidelines) and verify ownership, support contact, icon rendering and legal texts. Test the first request, an empty result, an unsupported request such as booking travel, a malicious instruction embedded in a result and a request to publish without permission. Expect sourced evidence, no invented result, no unrelated activation, ignored injected instructions and no write respectively. Record real screenshots, tool traces without secrets and remaining failures. Public HTTPS reads passed. Directory registration and reviewer acceptance remain pending.
 
+
+
+## Automatic diagnostic checks
+
+Install the plugin with Python 3.12 available as python. Review the [PostToolUse hook](../plugins/proofsprout/hooks/observe.py) in Codex before trusting it. A trusted shell hook sees command results locally. It sends a fixed, allowlisted error category to the hosted REST search on recognized failures. It does not forward prompts, paths, command text, raw output or source. It ignores redirects, suppresses the same command for ten minutes and passes only a validated candidate ID to the model. A local marker filename hashes the session, working directory and command. It contains no file contents. A successful rerun removes the marker. Expired markers are cleaned on subsequent failures after a day. Set PROOFSPROUT_DISABLE_HOOK=1 to disable diagnostic lookup. For a private instance use the direct MCP connection, as the hook targets the hosted service.
+
+A matching test rerun suggests preparing a private draft. Review the test and require explicit consent before transmitting a preview, then review and confirm publication separately. Incomplete tool output, changed commands and unsupported shells can prevent detection. Model decisions, fixes and test execution are not guaranteed. The separate [planner](PLANNER.md) is off by default.

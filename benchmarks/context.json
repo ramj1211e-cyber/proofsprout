@@ -1,0 +1,83 @@
+{
+  "encoding": "o200k_base",
+  "scope": "Structured result only, excludes tool definitions, message framing, prompts and model output",
+  "rows": [
+    {
+      "id": "python-matrix",
+      "revision": 1,
+      "brief": 183,
+      "full": 363,
+      "truncated": true
+    },
+    {
+      "id": "javascript-sort",
+      "revision": 1,
+      "brief": 194,
+      "full": 381,
+      "truncated": true
+    },
+    {
+      "id": "node-file-url",
+      "revision": 1,
+      "brief": 189,
+      "full": 394,
+      "truncated": true
+    },
+    {
+      "id": "react-zero",
+      "revision": 1,
+      "brief": 193,
+      "full": 381,
+      "truncated": true
+    },
+    {
+      "id": "postgres-null",
+      "revision": 1,
+      "brief": 202,
+      "full": 393,
+      "truncated": true
+    },
+    {
+      "id": "typescript-index",
+      "revision": 1,
+      "brief": 196,
+      "full": 400,
+      "truncated": true
+    },
+    {
+      "id": "git-index",
+      "revision": 1,
+      "brief": 209,
+      "full": 412,
+      "truncated": true
+    },
+    {
+      "id": "fastapi-order",
+      "revision": 1,
+      "brief": 221,
+      "full": 422,
+      "truncated": true
+    },
+    {
+      "id": "linux-crlf",
+      "revision": 1,
+      "brief": 192,
+      "full": 373,
+      "truncated": true
+    },
+    {
+      "id": "docker-context",
+      "revision": 1,
+      "brief": 181,
+      "full": 370,
+      "truncated": true
+    },
+    {
+      "id": "android-xml",
+      "revision": 1,
+      "brief": 178,
+      "full": 364,
+      "truncated": true
+    }
+  ]
+}

@@ -24,3 +24,9 @@ Exact answer matching scores technical correctness on a forced choice with one c
 
 No model outcome is claimed without a real run.
 
+
+## Structured reply size
+
+Run `uv run --with tiktoken python benchmarks/context_size.py https://adoptarock.pro/mcp-read`. The eleven revision-one responses in [context.json](context.json) total 2,138 tokens for get_brief and 4,253 for get_knowledge with o200k_base and compact UTF-8 JSON. This counts only structuredContent. The brief omits fields and may require follow-up. It excludes tool definitions, duplicated text, hooks, reasoning, agent work and retries. No Codex billing or quota conclusion follows.
+
+[Local retrieval sample](local.json) used Windows, SQLite, one Uvicorn process, four clients and 55 requests. The cases target the initial corpus and are intentionally in-distribution. Cache state was uncontrolled. They measure retrieval plumbing, not generalization. No paid model comparison has been performed.
